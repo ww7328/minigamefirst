@@ -1,0 +1,60 @@
+{
+  "version": "m2",
+  "generatedAt": "2026-12-19T10:22:26.482Z",
+  "entries": [
+    {
+      "path": "subpackages/emoji/art/emoji-beg.png",
+      "bytes": 38065,
+      "sha256": "8e542664ec93bea01b9f9b25fcf9ec0cdcc3baea48b12457712c11c6a1b45e6d",
+      "bundle": "emoji"
+    },
+    {
+      "path": "subpackages/emoji/art/emoji-breakdown.png",
+      "bytes": 36740,
+      "sha256": "71c4382f04837c354bf4f05dc7dae86837835a4018a653ece82d3fbdecdb29c0",
+      "bundle": "emoji"
+    },
+    {
+      "path": "subpackages/emoji/art/emoji-confused.png",
+      "bytes": 32255,
+      "sha256": "d5f4424427528bf3db4172ba9c7854bf95acc587fd507e183a1adc1b85fff4dd",
+      "bundle": "emoji"
+    },
+    {
+      "path": "subpackages/emoji/art/emoji-fake-sleep.png",
+      "bytes": 33460,
+      "sha256": "4bc7d23a3d6839224c90bc76a05690593ce23be65d6ce77182f4936e8c4c6d00",
+      "bundle": "emoji"
+    },
+    {
+      "path": "subpackages/emoji/art/emoji-guilty.png",
+      "bytes": 32400,
+      "sha256": "a3245bf49c98dbae0ff42ff62d31433e6534ac7456b97f7b6734f878f492e194",
+      "bundle": "emoji"
+    },
+    {
+      "path": "subpackages/emoji/art/emoji-perfunctory.png",
+      "bytes": 28763,
+      "sha256": "4a4512db6255605a055a996c7c9f9f0f5a99932b9c481efa66fe4fee644dbf23",
+      "bundle": "emoji"
+    },
+    {
+      "path": "subpackages/emoji/art/emoji-smug.png",
+      "bytes": 33786,
+      "sha256": "32173032a00d36e7d1d8f8a342d4453e68c6f5262b7a959de760f47dd33994f7",
+      "bundle": "emoji"
+    },
+    {
+      "path": "subpackages/emoji/art/emoji-sneaky-eat.png",
+      "bytes": 37722,
+      "sha256": "45c99589d1bde64476785e59dc72adefe8d1285fa17024274e3ed21f71806657",
+      "bundle": "emoji"
+    },
+    {
+      "path": "subpackages/emoji/art/emoji-stubborn.png",
+      "bytes": 32219,
+      "sha256": "dedab6ea1627966a8de098c473f49f69113d23e4b40e123c9ef67897a1ba9d64",
+      "bundle": "emoji"
+    }
+  ]
+}

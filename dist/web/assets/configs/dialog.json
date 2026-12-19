@@ -1,0 +1,79 @@
+{
+  "version": "1.1.0",
+  "dialogs": [
+    {
+      "id": "d_first_night",
+      "lines": ["dialog.d_first_night.l1", "dialog.d_first_night.l2"],
+      "choices": [
+        { "id": "len", "textKey": "dialog.d_first_night.choice.len", "effects": { "bond": 3 }, "next": null },
+        { "id": "off", "textKey": "dialog.d_first_night.choice.off", "effects": { "mood": -1 }, "next": null }
+      ]
+    },
+    {
+      "id": "d_moon",
+      "lines": ["dialog.d_moon.l1", "dialog.d_moon.l2"],
+      "choices": [
+        {
+          "id": "yes",
+          "textKey": "dialog.d_moon.choice.yes",
+          "cond": [{ "field": "stats.bond", "op": ">=", "value": 5 }],
+          "effects": { "bond": 2 },
+          "next": null
+        },
+        { "id": "quiet", "textKey": "dialog.d_moon.choice.quiet", "effects": { "mood": 1 }, "next": null }
+      ]
+    },
+    {
+      "id": "d_sock",
+      "lines": ["dialog.d_sock.l1", "dialog.d_sock.l2"],
+      "choices": [
+        { "id": "hide", "textKey": "dialog.d_sock.choice.hide", "effects": { "character": -1 }, "next": null }
+      ]
+    },
+    {
+      "id": "d_first_book",
+      "lines": ["dialog.d_first_book.l1", "dialog.d_first_book.l2"],
+      "choices": [
+        { "id": "more", "textKey": "dialog.d_first_book.choice.more", "effects": { "knowledge": 2 }, "next": null },
+        { "id": "sleep", "textKey": "dialog.d_first_book.choice.sleep", "effects": { "mood": 2 }, "next": null }
+      ]
+    },
+    {
+      "id": "d_first_chore",
+      "lines": ["dialog.d_first_chore.l1", "dialog.d_first_chore.l2"],
+      "choices": [
+        { "id": "praise", "textKey": "dialog.d_first_chore.choice.praise", "effects": { "bond": 2 }, "next": null }
+      ]
+    },
+    {
+      "id": "d_kg_enter",
+      "lines": ["dialog.d_kg_enter.l1", "dialog.d_kg_enter.l2"],
+      "choices": [
+        { "id": "wave", "textKey": "dialog.d_kg_enter.choice.wave", "effects": { "bond": 2 }, "next": null },
+        { "id": "watch", "textKey": "dialog.d_kg_enter.choice.watch", "effects": { "mood": 1 }, "next": null }
+      ]
+    },
+    {
+      "id": "d_kg_word",
+      "lines": ["dialog.d_kg_word.l1", "dialog.d_kg_word.l2"],
+      "choices": [
+        { "id": "answer", "textKey": "dialog.d_kg_word.choice.answer", "effects": { "knowledge": 2 }, "next": null },
+        { "id": "laugh", "textKey": "dialog.d_kg_word.choice.laugh", "effects": { "mood": 2 }, "next": null }
+      ]
+    },
+    {
+      "id": "d_kg_friend",
+      "lines": ["dialog.d_kg_friend.l1", "dialog.d_kg_friend.l2"],
+      "choices": [
+        { "id": "invite", "textKey": "dialog.d_kg_friend.choice.invite", "effects": { "bond": 2 }, "next": null }
+      ]
+    },
+    {
+      "id": "d_kg_graduate",
+      "lines": ["dialog.d_kg_graduate.l1", "dialog.d_kg_graduate.l2"],
+      "choices": [
+        { "id": "hug", "textKey": "dialog.d_kg_graduate.choice.hug", "effects": { "bond": 3 }, "next": null }
+      ]
+    }
+  ]
+}

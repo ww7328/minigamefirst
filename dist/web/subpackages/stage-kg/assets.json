@@ -1,0 +1,18 @@
+{
+  "version": "m2",
+  "generatedAt": "2026-12-19T10:22:26.482Z",
+  "entries": [
+    {
+      "path": "subpackages/stage-kg/art/bg/kindergarten.jpg",
+      "bytes": 54184,
+      "sha256": "04c15c4cdc69dc6ea6925dd931abd6b982490e9e35e073311400c6524472ea07",
+      "bundle": "stage-kg"
+    },
+    {
+      "path": "subpackages/stage-kg/art/char/kg-idle.png",
+      "bytes": 74635,
+      "sha256": "3620388b4e4d87f6db4deecbcd9a186eab5631b564c0618215d0dbfeb9ddcb98",
+      "bundle": "stage-kg"
+    }
+  ]
+}

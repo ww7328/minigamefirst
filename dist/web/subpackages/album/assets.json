@@ -1,0 +1,12 @@
+{
+  "version": "m2",
+  "generatedAt": "2026-12-19T10:22:26.482Z",
+  "entries": [
+    {
+      "path": "subpackages/album/art/share-card-1080x1920.jpg",
+      "bytes": 48076,
+      "sha256": "a4b7038a7c66bd07915d6dfffe2cc3ab9c4241e151ba672ddc2d55d27138faf2",
+      "bundle": "album"
+    }
+  ]
+}

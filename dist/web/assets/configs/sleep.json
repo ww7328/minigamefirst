@@ -1,0 +1,45 @@
+{
+  "version": "1.0.0",
+  "hitArea": { "relX": 0.28, "relY": 0.44, "relW": 0.44, "relH": 0.32 },
+  "gesture": {
+    "minVerticalRatio": 0.33,
+    "minMs": 400,
+    "maxMs": 1600,
+    "maxPerSec": 3,
+    "minDxDyPx": 24,
+    "dominance": 1.15
+  },
+  "progress": { "need": 10, "tutorialNeed": 3, "failDelta": -1, "floor": 0 },
+  "interrupt": {
+    "atProgress": [3, 6, 9],
+    "timeoutMs": 2000,
+    "promptKeys": ["sleep.prompt.turn", "sleep.prompt.kick", "sleep.prompt.hug", "sleep.prompt.door"],
+    "options": [
+      { "id": "pat_back", "textKey": "sleep.choice.patBack", "correct": true },
+      { "id": "tuck", "textKey": "sleep.choice.tuck", "correct": false },
+      { "id": "hum", "textKey": "sleep.choice.hum", "correct": false }
+    ]
+  },
+  "dreamTalk": {
+    "chance": 0.15,
+    "durationMs": 1500,
+    "poolByStage": {
+      "baby": ["dream.baby.1", "dream.baby.2", "dream.baby.3", "dream.baby.4"],
+      "kindergarten": ["dream.kg.1", "dream.kg.2", "dream.kg.3", "dream.kg.4"]
+    }
+  },
+  "cost": { "energy": 15 },
+  "reward": { "bond": 2, "mood": 4, "candy": 1 },
+  "autoMode": { "unlockAfterTutorial": true, "adRequired": true },
+  "vibration": true,
+  "perf": { "lowFps": 24, "particleScale": 0.5 },
+  "text": {
+    "title": "sleep.title",
+    "hint": "sleep.hint",
+    "tutorialHint": "sleep.tutorialHint",
+    "progress": "sleep.progress",
+    "interruptTitle": "sleep.interruptTitle",
+    "doneTitle": "sleep.doneTitle",
+    "doneNote": "sleep.doneNote"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "version": "1.0.0",
+  "stages": [
+    {
+      "id": "baby",
+      "nameKey": "stage.baby",
+      "startNode": 1,
+      "endNode": 5,
+      "thresholds": { "knowledge": 40, "bond": 25 },
+      "stageCoef": 0.6,
+      "gradeRule": "S/A/B/C"
+    },
+    {
+      "id": "kindergarten",
+      "nameKey": "stage.kindergarten",
+      "startNode": 6,
+      "endNode": 12,
+      "thresholds": { "knowledge": 260, "character": 20, "bond": 55 },
+      "stageCoef": 0.9,
+      "gradeRule": "S/A/B/C"
+    }
+  ],
+  "mvpMaxNode": 12,
+  "fastForward": { "fromNode": 12, "toAge": 25, "durationSec": 180 }
+}

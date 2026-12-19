@@ -1,0 +1,17 @@
+{
+  "name": "回家吃饭",
+  "icon": "icon.png",
+  "splash": {
+    "textKey": "app.splash",
+    "image": "splash.png"
+  },
+  "version": "0.6.0-m3-monetization",
+  "minBaseLib": "3.0.0",
+  "configVersion": "m3-2026-12-19",
+  "adPolicy": "strict",
+  "endpoints": {
+    "config": "",
+    "api": ""
+  },
+  "killSwitch": false
+}

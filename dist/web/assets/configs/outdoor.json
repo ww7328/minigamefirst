@@ -1,0 +1,25 @@
+{
+  "version": "1.0.0",
+  "dailyCap": 1,
+  "unlockNode": 1,
+  "variants": [
+    {
+      "stage": "baby",
+      "nameKey": "outdoor.baby.name",
+      "descKey": "outdoor.baby.desc",
+      "energyCost": 20,
+      "vitality": 6,
+      "mood": 12,
+      "bond": 4
+    },
+    {
+      "stage": "kindergarten",
+      "nameKey": "outdoor.kg.name",
+      "descKey": "outdoor.kg.desc",
+      "energyCost": 25,
+      "vitality": 8,
+      "mood": 15,
+      "bond": 3
+    }
+  ]
+}

@@ -1,0 +1,946 @@
+{
+  "version": "1.0.0",
+  "entries": {
+    "app.splash": {
+      "zh": "回家吃饭"
+    },
+    "stage.baby": {
+      "zh": "婴儿"
+    },
+    "stage.kindergarten": {
+      "zh": "幼儿园"
+    },
+    "hud.day": {
+      "zh": "第 {n} 天"
+    },
+    "hud.stage": {
+      "zh": "阶段"
+    },
+    "hud.coin": {
+      "zh": "零钱"
+    },
+    "hud.energy": {
+      "zh": "精力"
+    },
+    "stat.knowledge": {
+      "zh": "知识"
+    },
+    "stat.bond": {
+      "zh": "亲密"
+    },
+    "stat.character": {
+      "zh": "品格"
+    },
+    "stat.vitality": {
+      "zh": "体魄"
+    },
+    "stat.mood": {
+      "zh": "心情"
+    },
+    "hud.floatVitality": {
+      "zh": "+{n} 体魄"
+    },
+    "sleep.title": {
+      "zh": "哄他睡觉"
+    },
+    "sleep.hint": {
+      "zh": "按住后背，慢慢上下抚摸 10 下"
+    },
+    "sleep.tutorialHint": {
+      "zh": "先试 3 下：慢慢来，别太快"
+    },
+    "sleep.progress": {
+      "zh": "{n}/10"
+    },
+    "sleep.interruptTitle": {
+      "zh": "他醒了"
+    },
+    "sleep.doneTitle": {
+      "zh": "睡着了"
+    },
+    "sleep.doneNote": {
+      "zh": "晚安，{child}。",
+      "byGender": {
+        "boy": "晚安，儿子。",
+        "girl": "晚安，闺女。"
+      }
+    },
+    "sleep.countdown": {
+      "zh": "{n} 秒内回应"
+    },
+    "sleep.recovered": {
+      "zh": "进度 -1，但不用重来"
+    },
+    "sleep.correct": {
+      "zh": "他安静下来了"
+    },
+    "sleep.timeout": {
+      "zh": "你慢了半拍，他翻了个身"
+    },
+    "sleep.finish.outro": {
+      "zh": "灯暗了，呼吸慢下来。"
+    },
+    "sleep.verdict.ok": {
+      "zh": "有效抚摸"
+    },
+    "sleep.verdict.tooFast": {
+      "zh": "太快了，他痒得笑醒"
+    },
+    "sleep.verdict.tooShort": {
+      "zh": "太短了，再滑远一点"
+    },
+    "sleep.verdict.tooSlow": {
+      "zh": "太慢了，他没感觉"
+    },
+    "sleep.verdict.notVertical": {
+      "zh": "顺着背，上下摸"
+    },
+    "sleep.verdict.tooSmall": {
+      "zh": "幅度不够，再滑远一点"
+    },
+    "sleep.verdict.outOfHitArea": {
+      "zh": "按住后背再摸"
+    },
+    "sleep.verdict.interrupted": {
+      "zh": "先回应他"
+    },
+    "sleep.verdict.paused": {
+      "zh": "他停了一下"
+    },
+    "sleep.verdict.done": {
+      "zh": "已经睡着了"
+    },
+    "sleep.prompt.turn": {
+      "zh": "他翻了个身，背对着你。"
+    },
+    "sleep.prompt.kick": {
+      "zh": "被子被踢到脚边。"
+    },
+    "sleep.prompt.hug": {
+      "zh": "他伸出两只手，要抱抱。"
+    },
+    "sleep.prompt.door": {
+      "zh": "门缝里传来一点声音。"
+    },
+    "sleep.choice.patBack": {
+      "zh": "继续轻拍"
+    },
+    "sleep.choice.tuck": {
+      "zh": "掖被子"
+    },
+    "sleep.choice.hum": {
+      "zh": "轻声哼歌"
+    },
+    "dream.baby.1": {
+      "zh": "再来一碗。"
+    },
+    "dream.baby.2": {
+      "zh": "这是我的，不给。",
+      "byGender": {
+        "boy": "这是我的小汽车，不给。",
+        "girl": "这是我的小兔子，不给。"
+      }
+    },
+    "dream.baby.3": {
+      "zh": "妈妈，月亮跟着我。"
+    },
+    "dream.baby.4": {
+      "zh": "我没有睡着，我在数羊。"
+    },
+    "dream.kg.1": {
+      "zh": "老师，我没睡。"
+    },
+    "dream.kg.2": {
+      "zh": "明天还要带小饼干。"
+    },
+    "dream.kg.3": {
+      "zh": "我把小红花藏起来了。"
+    },
+    "dream.kg.4": {
+      "zh": "不要关灯，我怕黑。"
+    },
+    "settle.title": {
+      "zh": "今天结束了"
+    },
+    "settle.mood": {
+      "zh": "心情 {n}"
+    },
+    "settle.bond": {
+      "zh": "亲密 +{n}"
+    },
+    "settle.candy": {
+      "zh": "糖果 +{n}"
+    },
+    "settle.streak": {
+      "zh": "连续哄睡 {n} 天"
+    },
+    "settle.streakLabel": {
+      "zh": "连续哄睡"
+    },
+    "settle.candyLabel": {
+      "zh": "糖果"
+    },
+    "settle.buff": {
+      "zh": "获得 Buff：{name}"
+    },
+    "settle.node": {
+      "zh": "第 {n} 天"
+    },
+    "settle.continue": {
+      "zh": "继续"
+    },
+    "settle.skip": {
+      "zh": "这一夜跳过了"
+    },
+    "buff.sleep_steady.name": {
+      "zh": "安稳睡眠"
+    },
+    "buff.sleep_steady.desc": {
+      "zh": "次日 12:00 前首次共读知识 +20%"
+    },
+    "buff.routine.name": {
+      "zh": "作息规律"
+    },
+    "buff.routine.desc": {
+      "zh": "全阶段学习效率 +5%"
+    },
+    "ad.energy.entry": {
+      "zh": "看视频 +20 精力"
+    },
+    "ad.energy.reward": {
+      "zh": "精力 +20"
+    },
+    "ad.energy.cap": {
+      "zh": "今天的次数用完了"
+    },
+    "ad.energy.notEnded": {
+      "zh": "未看完，没有奖励"
+    },
+    "ad.energy.hidden.policy": {
+      "zh": "广告功能未开放"
+    },
+    "ad.energy.hidden.node": {
+      "zh": "首日不开放"
+    },
+    "ad.energy.hidden.cap": {
+      "zh": "今天的次数用完了"
+    },
+    "ad.energy.hidden.silent": {
+      "zh": "此刻不适合打扰"
+    },
+    "ad.energy.hidden.offline": {
+      "zh": "网络未连接"
+    },
+    "ad.energy.hidden.unsupported": {
+      "zh": "当前版本不支持"
+    },
+    "ad.energy.hidden.error": {
+      "zh": "广告暂时不可用"
+    },
+    "ad.chore.entry": {
+      "zh": "家务加速"
+    },
+    "ad.read.entry": {
+      "zh": "共读双倍"
+    },
+    "ad.sleep.entry": {
+      "zh": "哄睡补救"
+    },
+    "ad.candy.entry": {
+      "zh": "免费糖果"
+    },
+    "ad.offline.entry": {
+      "zh": "离线收益翻倍"
+    },
+    "ad.stage.entry": {
+      "zh": "阶段奖励翻倍"
+    },
+    "book.book_01.title": {
+      "zh": "识物图卡：家里的东西"
+    },
+    "book.book_02.title": {
+      "zh": "月亮跟着我"
+    },
+    "quiz.book_01.1": {
+      "zh": "这是什么？"
+    },
+    "quiz.book_01.2": {
+      "zh": "它在哪里？"
+    },
+    "book.read.answer": {
+      "zh": "原来是这样"
+    },
+    "chore.water_plant.name": {
+      "zh": "给绿萝浇水"
+    },
+    "chore.tidy_toys.name": {
+      "zh": "收拾玩具"
+    },
+    "item.candy.name": {
+      "zh": "水果糖"
+    },
+    "item.ball.name": {
+      "zh": "小皮球"
+    },
+    "item.picture_book.name": {
+      "zh": "识物图卡"
+    },
+    "album.first_smile.title": {
+      "zh": "第一次笑出声"
+    },
+    "album.first_smile.body": {
+      "zh": "他笑的时候，你先笑了。"
+    },
+    "album.first_sleep.title": {
+      "zh": "第一次自己睡着"
+    },
+    "album.first_sleep.body": {
+      "zh": "你没有唱歌，他也没闹。"
+    },
+    "dialog.d_first_night.l1": {
+      "zh": "他盯着天花板，眼睛亮得像两颗小灯。"
+    },
+    "dialog.d_first_night.l2": {
+      "zh": "{child}：「今天可以不睡吗？」"
+    },
+    "dialog.d_first_night.choice.len": {
+      "zh": "再讲一个"
+    },
+    "dialog.d_first_night.choice.off": {
+      "zh": "关灯"
+    },
+    "dialog.d_moon.l1": {
+      "zh": "{child}：「月亮为什么跟着我们走？」"
+    },
+    "dialog.d_moon.l2": {
+      "zh": "你说是因为它也想回家。"
+    },
+    "dialog.d_moon.choice.yes": {
+      "zh": "带它一起回家"
+    },
+    "dialog.d_moon.choice.quiet": {
+      "zh": "把窗帘拉开一点"
+    },
+    "dialog.d_sock.l1": {
+      "zh": "床底下露出一只袜子，不是他的。"
+    },
+    "dialog.d_sock.l2": {
+      "zh": "{child}：「那是爸爸的。」"
+    },
+    "dialog.d_sock.choice.hide": {
+      "zh": "假装没看见"
+    },
+    "event.first_night.hint": {
+      "zh": "第一晚，他还不习惯关灯。"
+    },
+    "event.kg_teacher.hint": {
+      "zh": "幼儿园第一天，老师说他没哭。"
+    },
+    "event.overlay.kicker": {
+      "zh": "今晚的事"
+    },
+    "event.overlay.continue": {
+      "zh": "继续"
+    },
+    "event.overlay.choose": {
+      "zh": "你怎么做？"
+    },
+    "outdoor.baby.name": {
+      "zh": "推车晒太阳"
+    },
+    "outdoor.baby.desc": {
+      "zh": "推车走一圈，他眯着眼看树影。20 精力 · 体魄 +6 · 心情 +12"
+    },
+    "outdoor.kg.name": {
+      "zh": "户外玩耍"
+    },
+    "outdoor.kg.desc": {
+      "zh": "在小区里跑一圈，回来饭都多吃半碗。25 精力 · 体魄 +8 · 心情 +15"
+    },
+    "outdoor.go": {
+      "zh": "去"
+    },
+    "outdoor.locked": {
+      "zh": "再长大一点才能出门"
+    },
+    "outdoor.cap": {
+      "zh": "今天已经出去过了"
+    },
+    "outdoor.noEnergy": {
+      "zh": "精力不够，先歇一会儿"
+    },
+    "outdoor.result": {
+      "zh": "体魄 +{n}"
+    },
+    "boot.rating.kicker": {
+      "zh": "适龄提示"
+    },
+    "boot.rating.title": {
+      "zh": "本游戏适合 8 岁以上"
+    },
+    "boot.rating.body": {
+      "zh": "《回家吃饭》是虚拟养成类小游戏，含轻度情感内容与广告。请合理安排时间，在家长陪同下体验。"
+    },
+    "boot.rating.start": {
+      "zh": "开始"
+    },
+    "boot.privacy.title": {
+      "zh": "用户协议与隐私政策"
+    },
+    "boot.privacy.body": {
+      "zh": "只在你同意后采集必要的运行数据（启动、广告、崩溃），用于改进体验；不采集通讯录、位置与支付信息。存档优先保存在本机。"
+    },
+    "boot.privacy.dataList": {
+      "zh": "我们只申请运行所需的权限：\n· 本地存储：保存游戏进度与设置\n· 网络：校准时间、云端备份（可选，失败不影响单机）\n· 振动：哄睡抚摸反馈（可在设置中关闭）\n不申请通讯录、相册、位置、麦克风与支付权限；未成年人信息按平台规范处理。"
+    },
+    "boot.privacy.policy": {
+      "zh": "查看隐私政策"
+    },
+    "boot.privacy.policyBody": {
+      "zh": "本原型不上传任何个人数据。正式版将按抖音小游戏隐私规范提供完整政策、数据清单与撤回入口。"
+    },
+    "boot.privacy.agree": {
+      "zh": "同意并继续"
+    },
+    "boot.privacy.decline": {
+      "zh": "不同意"
+    },
+    "boot.blocked.title": {
+      "zh": "无法进入游戏"
+    },
+    "boot.blocked.body": {
+      "zh": "未同意隐私政策时，我们不会采集任何数据，也无法进入需要联网的功能。你可以重新选择。"
+    },
+    "boot.blocked.retry": {
+      "zh": "重新选择"
+    },
+    "boot.ready.title": {
+      "zh": "欢迎回家"
+    },
+    "boot.ready.body": {
+      "zh": "今天也一起陪他长大。"
+    },
+    "boot.ready.enter": {
+      "zh": "进入"
+    },
+    "boot.age.badge": {
+      "zh": "8+"
+    },
+    "home.reset": {
+      "zh": "重开存档"
+    },
+    "sleep.alreadySettled": {
+      "zh": "今天已经哄睡过了，明天再来"
+    },
+    "sleep.whiteNoise": {
+      "zh": "白噪音：{name}"
+    },
+    "sleep.white.rain": {
+      "zh": "雨"
+    },
+    "sleep.white.fan": {
+      "zh": "风扇"
+    },
+    "sleep.white.heartbeat": {
+      "zh": "心跳"
+    },
+    "sleep.white.off": {
+      "zh": "关"
+    },
+    "home.share": {
+      "zh": "表情 / 分享"
+    },
+    "share.title": {
+      "zh": "存一张"
+    },
+    "share.tab.emoji": {
+      "zh": "表情包"
+    },
+    "share.tab.card": {
+      "zh": "分享卡"
+    },
+    "share.save": {
+      "zh": "保存到相册"
+    },
+    "share.saving": {
+      "zh": "正在合成…"
+    },
+    "share.saved": {
+      "zh": "已保存到相册"
+    },
+    "share.denied": {
+      "zh": "需要相册权限，请在设置里允许后重试"
+    },
+    "share.failed": {
+      "zh": "保存失败，请稍后重试"
+    },
+    "share.unsupported": {
+      "zh": "当前环境不支持保存，可长按图片保存"
+    },
+    "share.cardTitle": {
+      "zh": "今天也辛苦了"
+    },
+    "share.cardBody": {
+      "zh": "{child} 今天也很努力，晚安。"
+    },
+    "share.cardFooter": {
+      "zh": "回家吃饭 · 第 {n} 天"
+    },
+    "share.emojiCaption": {
+      "zh": "{child} 的日常"
+    },
+    "share.back": {
+      "zh": "返回"
+    },
+    "share.preview": {
+      "zh": "预览"
+    },
+    "sleep.shareEmoji": {
+      "zh": "表情包"
+    },
+    "sleep.shareCard": {
+      "zh": "分享卡"
+    },
+    "emoji.smug": {
+      "zh": "得意"
+    },
+    "emoji.guilty": {
+      "zh": "心虚"
+    },
+    "emoji.fakeSleep": {
+      "zh": "装睡"
+    },
+    "emoji.breakdown": {
+      "zh": "崩溃"
+    },
+    "emoji.stubborn": {
+      "zh": "嘴硬"
+    },
+    "emoji.sneakyEat": {
+      "zh": "偷吃"
+    },
+    "emoji.perfunctory": {
+      "zh": "敷衍"
+    },
+    "emoji.confused": {
+      "zh": "迷惑"
+    },
+    "emoji.beg": {
+      "zh": "求饶"
+    },
+    "home.emoji": {
+      "zh": "表情包"
+    },
+    "home.card": {
+      "zh": "分享卡"
+    },
+    "book.book_03.title": {
+      "zh": "幼儿园的一天"
+    },
+    "quiz.book_03.1": {
+      "zh": "早上先做什么？"
+    },
+    "quiz.book_03.2": {
+      "zh": "放学谁来接？"
+    },
+    "book.page": {
+      "zh": "第 {n} 页"
+    },
+    "book.hint": {
+      "zh": "轻轻点一下，翻到下一页"
+    },
+    "book.explain": {
+      "zh": "讲一讲（精力 -1，知识 ×2）"
+    },
+    "book.explained": {
+      "zh": "这页已经讲过了"
+    },
+    "book.noEnergy": {
+      "zh": "精力不够，先歇一会儿"
+    },
+    "book.tooFast": {
+      "zh": "等他看完这一页"
+    },
+    "book.quiz": {
+      "zh": "今天读懂了什么？"
+    },
+    "book.quiz.opt.0": {
+      "zh": "记住了画面"
+    },
+    "book.quiz.opt.1": {
+      "zh": "说出了名字"
+    },
+    "book.quiz.opt.2": {
+      "zh": "只想睡觉"
+    },
+    "book.done": {
+      "zh": "读完啦，知识 +{n}"
+    },
+    "book.capped": {
+      "zh": "今天读得够多了"
+    },
+    "book.notOwned": {
+      "zh": "还没有这本书"
+    },
+    "book.lockedStage": {
+      "zh": "这本书不是这个阶段的"
+    },
+    "book.bubble": {
+      "zh": "这里他多看了一眼"
+    },
+    "book.finish": {
+      "zh": "合上书"
+    },
+    "book.quizRight": {
+      "zh": "答对了，他记住了"
+    },
+    "book.quizWrong": {
+      "zh": "没关系，明天再读"
+    },
+    "book.cover": {
+      "zh": "开始读"
+    },
+    "book.back": {
+      "zh": "返回"
+    },
+    "chore.feed_pet.name": {
+      "zh": "喂小仓鼠"
+    },
+    "chore.wash_cup.name": {
+      "zh": "洗自己的杯子"
+    },
+    "chore.title": {
+      "zh": "家务"
+    },
+    "chore.hint": {
+      "zh": "派一件事，过一会儿再来收"
+    },
+    "chore.dispatch": {
+      "zh": "派给他"
+    },
+    "chore.claim": {
+      "zh": "收下结果"
+    },
+    "chore.running": {
+      "zh": "进行中"
+    },
+    "chore.ready": {
+      "zh": "可以收了"
+    },
+    "chore.done": {
+      "zh": "已完成"
+    },
+    "chore.fail": {
+      "zh": "没做好，但也是经历"
+    },
+    "chore.cap": {
+      "zh": "今天做够了"
+    },
+    "chore.energy": {
+      "zh": "精力不够"
+    },
+    "chore.locked": {
+      "zh": "先完成前置家务"
+    },
+    "chore.stage": {
+      "zh": "再长大一点"
+    },
+    "chore.concurrent": {
+      "zh": "同时做不了这么多"
+    },
+    "chore.result": {
+      "zh": "金币 +{n}"
+    },
+    "chore.candy": {
+      "zh": "用糖果提前完成"
+    },
+    "chore.noCandy": {
+      "zh": "没有糖果了"
+    },
+    "chore.back": {
+      "zh": "返回"
+    },
+    "shop.title": {
+      "zh": "小店"
+    },
+    "shop.hint": {
+      "zh": "用金币换一点小确幸"
+    },
+    "shop.buy": {
+      "zh": "买"
+    },
+    "shop.owned": {
+      "zh": "已拥有"
+    },
+    "shop.noCoin": {
+      "zh": "金币不够"
+    },
+    "shop.limitDay": {
+      "zh": "今天买够了"
+    },
+    "shop.limitTotal": {
+      "zh": "只能拥有一件"
+    },
+    "shop.stage": {
+      "zh": "还没到年龄"
+    },
+    "shop.failed": {
+      "zh": "买不了"
+    },
+    "shop.bought": {
+      "zh": "买到了"
+    },
+    "shop.back": {
+      "zh": "返回"
+    },
+    "album.title": {
+      "zh": "相册"
+    },
+    "album.hint": {
+      "zh": "每一页都是他长大的证据"
+    },
+    "album.empty": {
+      "zh": "还没有照片，先过一天吧"
+    },
+    "album.export": {
+      "zh": "存这一页"
+    },
+    "album.saved": {
+      "zh": "已保存到相册"
+    },
+    "album.denied": {
+      "zh": "需要相册权限，请在设置里允许"
+    },
+    "album.failed": {
+      "zh": "保存失败，请稍后重试"
+    },
+    "album.anchors": {
+      "zh": "记忆锚点"
+    },
+    "album.anchorEmpty": {
+      "zh": "还没有记住什么"
+    },
+    "album.node": {
+      "zh": "第 {n} 天"
+    },
+    "album.footer": {
+      "zh": "回家吃饭 · 第 {n} 天"
+    },
+    "album.kg_day.title": {
+      "zh": "幼儿园的第一天"
+    },
+    "album.kg_day.body": {
+      "zh": "他背着书包，回头看了你一眼。"
+    },
+    "album.back": {
+      "zh": "返回"
+    },
+    "anchor.first_night": {
+      "zh": "第一夜"
+    },
+    "anchor.first_word": {
+      "zh": "第一次开口"
+    },
+    "anchor.first_step": {
+      "zh": "第一步"
+    },
+    "anchor.first_smile": {
+      "zh": "第一次笑出声"
+    },
+    "anchor.first_book": {
+      "zh": "第一本书"
+    },
+    "anchor.first_share": {
+      "zh": "第一次分享"
+    },
+    "anchor.first_school": {
+      "zh": "第一天上幼儿园"
+    },
+    "anchor.first_friend": {
+      "zh": "第一个朋友"
+    },
+    "anchor.first_dream": {
+      "zh": "第一个梦"
+    },
+    "anchor.unknown": {
+      "zh": "一段记忆"
+    },
+    "growth.title": {
+      "zh": "成长"
+    },
+    "growth.hint": {
+      "zh": "今天想做点什么？"
+    },
+    "growth.read": {
+      "zh": "共读"
+    },
+    "growth.chore": {
+      "zh": "家务"
+    },
+    "growth.shop": {
+      "zh": "商店"
+    },
+    "growth.album": {
+      "zh": "相册"
+    },
+    "growth.back": {
+      "zh": "返回"
+    },
+    "growth.locked": {
+      "zh": "还没到这个时候"
+    },
+    "growth.node": {
+      "zh": "第 {n} 天"
+    },
+    "growth.anchors": {
+      "zh": "记忆 {n} 条"
+    },
+    "home.growth": {
+      "zh": "成长"
+    },
+    "dialog.d_first_book.l1": {
+      "zh": "他指着书页，等你再讲一遍。"
+    },
+    "dialog.d_first_book.l2": {
+      "zh": "灯有点暗了，他的眼睛还亮着。"
+    },
+    "dialog.d_first_book.choice.more": {
+      "zh": "再讲一页"
+    },
+    "dialog.d_first_book.choice.sleep": {
+      "zh": "明天再讲"
+    },
+    "dialog.d_first_chore.l1": {
+      "zh": "他端着水壶，走得比平时慢。"
+    },
+    "dialog.d_first_chore.l2": {
+      "zh": "叶子上的水珠，他看了很久。"
+    },
+    "dialog.d_first_chore.choice.praise": {
+      "zh": "夸他做得好"
+    },
+    "dialog.d_kg_enter.l1": {
+      "zh": "幼儿园门口，他攥着你的手指。"
+    },
+    "dialog.d_kg_enter.l2": {
+      "zh": "老师蹲下来，和他平视。"
+    },
+    "dialog.d_kg_enter.choice.wave": {
+      "zh": "挥手说再见"
+    },
+    "dialog.d_kg_enter.choice.watch": {
+      "zh": "在门口再看一会儿"
+    },
+    "dialog.d_kg_word.l1": {
+      "zh": "他忽然说了一个新词。"
+    },
+    "dialog.d_kg_word.l2": {
+      "zh": "你愣了一下，才反应过来他在叫你。"
+    },
+    "dialog.d_kg_word.choice.answer": {
+      "zh": "认真回应他"
+    },
+    "dialog.d_kg_word.choice.laugh": {
+      "zh": "笑出声来"
+    },
+    "dialog.d_kg_friend.l1": {
+      "zh": "他提起一个小朋友的名字。"
+    },
+    "dialog.d_kg_friend.l2": {
+      "zh": "这是他第一次主动说起别人。"
+    },
+    "dialog.d_kg_friend.choice.invite": {
+      "zh": "约他来家里玩"
+    },
+    "dialog.d_kg_graduate.l1": {
+      "zh": "一年过去，书包带子短了一截。"
+    },
+    "dialog.d_kg_graduate.l2": {
+      "zh": "他跑过来，抱住了你的腿。"
+    },
+    "dialog.d_kg_graduate.choice.hug": {
+      "zh": "蹲下来抱抱他"
+    },
+    "item.sticker.name": {
+      "zh": "贴纸"
+    },
+    "item.kite.name": {
+      "zh": "小风筝"
+    },
+    "growth.continue": {
+      "zh": "继续"
+    },
+    "boot.age.continue": {
+      "zh": "我已了解，继续"
+    },
+    "boot.rating.tips": {
+      "zh": "适龄提示：8+。含轻度情感内容与激励视频广告；请合理安排时间，建议在家长陪同下体验。"
+    },
+    "boot.agreement.title": {
+      "zh": "用户协议"
+    },
+    "boot.agreement.body": {
+      "zh": "一、服务内容\n本游戏为虚拟养成类小游戏，提供陪伴、共读、家务等玩法。\n\n二、账号与数据\n默认以本机存档为准；登录后可选云端备份。你可以在「成长 → 相册 → 账号与数据」中注销并删除数据。\n\n三、虚拟物品\n金币、精力等仅用于游戏内，不可兑换现金，不可交易。\n\n四、广告\n仅提供「精力补充」激励视频，完播后才发放奖励；每日次数受限。\n\n五、未成年人\n请在监护人同意与陪同下使用；不采集与玩法无关的个人信息。\n\n六、协议变更\n正式上线前由运营主体补充完整条款、联系方式与争议解决方式。"
+    },
+    "boot.agreement.agree": {
+      "zh": "同意并进入"
+    },
+    "boot.agreement.decline": {
+      "zh": "不同意"
+    },
+    "boot.agreement.back": {
+      "zh": "返回隐私政策"
+    },
+    "account.title": {
+      "zh": "账号与数据"
+    },
+    "account.hint": {
+      "zh": "这里可以查看本地数据并注销账号"
+    },
+    "account.info": {
+      "zh": "孩子：{child} · 第 {n} 天"
+    },
+    "account.local": {
+      "zh": "本地存档：{n} 字节"
+    },
+    "account.cloudOn": {
+      "zh": "云端备份：已配置（注销时一并删除）"
+    },
+    "account.cloudOff": {
+      "zh": "云端备份：未配置（仅本机数据）"
+    },
+    "account.scope": {
+      "zh": "注销将删除：本地存档与备份、隐私同意记录、埋点缓冲、登录 token、探针日志，以及云端存档/账号（如已配置）。已保存到系统相册的图片不会自动删除，抖音账号本身也不会被注销。"
+    },
+    "account.delete": {
+      "zh": "注销账号并删除数据"
+    },
+    "account.confirmTitle": {
+      "zh": "确认注销？"
+    },
+    "account.confirmBody": {
+      "zh": "此操作不可撤销。删除后将以全新存档开始，所有进度、金币、相册页与记忆锚点都会消失。"
+    },
+    "account.confirm": {
+      "zh": "确认注销"
+    },
+    "account.cancel": {
+      "zh": "取消"
+    },
+    "account.deleted": {
+      "zh": "已注销，本机数据已删除"
+    },
+    "account.doneButton": {
+      "zh": "完成"
+    },
+    "boot.privacy.sdk": {
+      "zh": "第三方与广告：仅在同意后初始化广告 SDK 与埋点；激励视频由平台广告提供；不向第三方提供可识别个人身份的信息。你可以随时在系统设置中撤回权限，或在本游戏内注销并删除数据。"
+    },
+    "book.explain.short": {
+      "zh": "讲一讲"
+    },
+    "book.explain.cost": {
+      "zh": "精力 -1 · 知识 ×2"
+    }
+  }
+}
