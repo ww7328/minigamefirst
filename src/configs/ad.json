@@ -1,13 +1,16 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "policy": "strict",
-  "globalDailyCap": 6,
+  "globalDailyCap": 1,
   "placements": [
     {
       "id": "energy",
       "enabled": true,
-      "reward": { "type": "energy", "value": 20 },
-      "dailyCap": 2,
+      "reward": {
+        "type": "energy",
+        "value": 20
+      },
+      "dailyCap": 1,
       "minNode": 2,
       "silentBlock": true,
       "entryTextKey": "ad.energy.entry"
@@ -15,7 +18,10 @@
     {
       "id": "chore_boost",
       "enabled": false,
-      "reward": { "type": "time", "value": 0.5 },
+      "reward": {
+        "type": "time",
+        "value": 0.5
+      },
       "dailyCap": 3,
       "minNode": 2,
       "silentBlock": true,
@@ -24,7 +30,10 @@
     {
       "id": "read_double",
       "enabled": false,
-      "reward": { "type": "multiplier", "value": 2 },
+      "reward": {
+        "type": "multiplier",
+        "value": 2
+      },
       "dailyCap": 1,
       "minNode": 2,
       "silentBlock": true,
@@ -33,7 +42,10 @@
     {
       "id": "sleep_rescue",
       "enabled": false,
-      "reward": { "type": "progress", "value": 2 },
+      "reward": {
+        "type": "progress",
+        "value": 2
+      },
       "dailyCap": 1,
       "minNode": 2,
       "silentBlock": true,
@@ -42,7 +54,10 @@
     {
       "id": "free_candy",
       "enabled": false,
-      "reward": { "type": "item", "value": 1 },
+      "reward": {
+        "type": "item",
+        "value": 1
+      },
       "dailyCap": 1,
       "minNode": 2,
       "silentBlock": true,
@@ -51,7 +66,10 @@
     {
       "id": "offline_double",
       "enabled": false,
-      "reward": { "type": "multiplier", "value": 2 },
+      "reward": {
+        "type": "multiplier",
+        "value": 2
+      },
       "dailyCap": 1,
       "minNode": 2,
       "silentBlock": true,
@@ -60,7 +78,10 @@
     {
       "id": "stage_double",
       "enabled": false,
-      "reward": { "type": "multiplier", "value": 2 },
+      "reward": {
+        "type": "multiplier",
+        "value": 2
+      },
       "dailyCap": 1,
       "minNode": 6,
       "silentBlock": true,

@@ -148,17 +148,45 @@ export function installWebHost(): { canvas: HTMLCanvasElement; host: Record<stri
         .catch((e) => o.fail?.(e));
     },
     createRewardedVideoAd: (o: { adUnitId: string }) => {
+      const stats = ((globalThis as { __AD_STATS__?: Record<string, number> }).__AD_STATS__ ??= {
+        create: 0,
+        onLoad: 0,
+        onClose: 0,
+        onError: 0,
+        show: 0,
+      });
+      stats.create += 1;
+      const loadCbs: Handler<void>[] = [];
       const closeCbs: Handler<{ isEnded: boolean }>[] = [];
       const errCbs: Handler<unknown>[] = [];
       return {
         adUnitId: o.adUnitId,
-        load: () => Promise.resolve(),
-        show: () => {
-          setTimeout(() => closeCbs.forEach((cb) => cb({ isEnded: true })), 30);
+        load: () => {
+          setTimeout(() => loadCbs.forEach((cb) => cb()), 0);
           return Promise.resolve();
         },
-        onClose: (cb: Handler<{ isEnded: boolean }>) => closeCbs.push(cb),
-        onError: (cb: Handler<unknown>) => errCbs.push(cb),
+        show: () => {
+          stats.show += 1;
+          setTimeout(() => {
+            const outcome =
+              (globalThis as { __AD_OUTCOME__?: 'rewarded' | 'closed' | 'error' }).__AD_OUTCOME__ ?? 'rewarded';
+            if (outcome === 'error') errCbs.forEach((cb) => cb({ errCode: 1004, errMsg: 'mock ad error' }));
+            else closeCbs.forEach((cb) => cb({ isEnded: outcome === 'rewarded' }));
+          }, 30);
+          return Promise.resolve();
+        },
+        onLoad: (cb: Handler<void>) => {
+          stats.onLoad += 1;
+          loadCbs.push(cb);
+        },
+        onClose: (cb: Handler<{ isEnded: boolean }>) => {
+          stats.onClose += 1;
+          closeCbs.push(cb);
+        },
+        onError: (cb: Handler<unknown>) => {
+          stats.onError += 1;
+          errCbs.push(cb);
+        },
         offClose: () => undefined,
         offError: () => undefined,
       };

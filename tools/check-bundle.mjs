@@ -60,8 +60,10 @@ if (await exists(gameJs)) {
   const requireCall = js.match(/\brequire\s*\(/g) ?? [];
   if (externalImport.length) fail(`game.js 含 ESM import（${externalImport.length} 处），不是自包含 IIFE`);
   if (requireCall.length) fail(`game.js 含 require() 调用（${requireCall.length} 处），小游戏环境不可用`);
-  // 排除 wx.call/apply/bind：压缩器可能把内部函数命名为 wx，属误报
-  if (/\bwx\.(?!call\b|apply\b|bind\b)/.test(js)) fail('game.js 含 wx.* 调用（平台串包）');
+  // 只匹配微信平台 API 名；压缩器可能把内部模块命名为 wx，不能用裸 wx. 判定
+  const WX_APIS =
+    /\bwx\.(login|request|createInnerAudioContext|createRewardedVideoAd|getSystemInfoSync|getStorageSync|setStorageSync|showToast|saveImageToPhotosAlbum|loadSubpackage|reportAnalytics|onShow|onHide|getSetting|authorize|openSetting)\b/;
+  if (WX_APIS.test(js)) fail('game.js 含 wx.* 调用（平台串包）');
 
   // 宿主全局：允许 "typeof document" 这类探测，裸用要记账
   const nakedDocument = (js.match(/(?<!typeof )(?<![\w.])document\./g) ?? []).length;

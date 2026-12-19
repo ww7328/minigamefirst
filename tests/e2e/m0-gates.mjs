@@ -103,8 +103,11 @@ try {
     { render, bootShot, pageErrors },
   );
 
-  // 同意隐私 → 主界面
-  await clickDesign(375, 1058);
+  // 三屏启动：适龄提示 → 隐私 → 用户协议
+  for (let i = 0; i < 3; i++) {
+    await clickDesign(375, 1058);
+    await sleep(250);
+  }
   await page.waitForFunction("globalThis.__M0__.debug().screen === 'home'", { timeout: 6000 });
   await sleep(400);
   const homeShot = await shot('m0-home.png');

@@ -68,7 +68,10 @@ try {
   const saves = () => page.evaluate(() => (globalThis.__ALBUM_SAVES__ ?? []).length);
 
   // 启动 → 主界面
-  await click(375, 1058);
+  for (let i = 0; i < 3; i++) {
+    await click(375, 1058);
+    await sleep(250);
+  }
   await waitScreen('home');
   await sleep(500);
 

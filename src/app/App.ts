@@ -27,7 +27,7 @@ import { buyItem, buyReasonKey, shopEntries } from '../domain/economy/shop';
 import { anchorLabelKey, anchorList } from '../domain/anchor/anchor';
 import { albumEntries, albumExportPayload, syncAlbumPages } from '../domain/album/album';
 import { EVENTS } from '../domain/analytics/analyticsPolicy';
-import type { PlatformBundle } from '../platform/interfaces';
+import type { AdPlacementId, PlatformBundle } from '../platform/interfaces';
 import { createTtPlatform } from '../platform/tt';
 import { loadBundledConfigs } from '../data/ConfigStore';
 import { SaveService } from '../data/SaveService';
@@ -189,6 +189,8 @@ export class App {
   private bookSession: BookSession | null = null;
   private bookDef: BookDef | null = null;
   private bookQuiz: { textKey: string; correct: number } | null = null;
+  private adInFlight = false;
+  private lastAdResult: { status: string; code: number } | null = null;
 
   constructor(opts: AppOptions = {}) {
     const loaded = opts.configs
@@ -234,7 +236,8 @@ export class App {
 
     void this.platform.time.refreshOffset().then(() => this.rolloverToday());
     this.platform.device.keepScreenOn(true);
-    this.platform.ad.preload(['energy']);
+    // 广告 SDK 只在已同意隐私后预热，避免同意前产生网络请求
+    if (this.hasConsent()) this.platform.ad.preload(['energy']);
   }
 
   now(): number {
@@ -763,7 +766,10 @@ export class App {
 
   async grantConsent(): Promise<boolean> {
     const ok = await this.platform.privacy.requestConsent();
-    if (ok) this.track('privacy_consent');
+    if (ok) {
+      this.track('privacy_consent');
+      this.platform.ad.preload(['energy']);
+    }
     return ok;
   }
 
@@ -896,6 +902,113 @@ export class App {
     };
   }
 
+  // ── M3 变现：唯一激励视频位（精力补充） ──────────────────
+
+  /** 广告位状态：配置 / 门禁 / 平台可用性三层合并，UI 只按 visible 渲染 */
+  adState(id: AdPlacementId = 'energy'): {
+    visible: boolean;
+    reason: string | null;
+    configured: boolean;
+    availability: string;
+    dailyCap: number;
+    used: number;
+    minNode: number;
+    node: number;
+    policy: string;
+    reward: number;
+  } {
+    const placement = this.configs.ad.placements.find((p) => p.id === id);
+    const gate = this.adGateFor(id);
+    return {
+      visible: gate.visible,
+      reason: gate.reason ?? null,
+      configured: placement?.enabled ?? false,
+      availability: this.platform.ad.availability(id),
+      dailyCap: placement?.dailyCap ?? 0,
+      used: this.save.counters.adById[id] ?? 0,
+      minNode: placement?.minNode ?? 0,
+      node: this.save.node,
+      policy: this.configs.app.adPolicy,
+      reward: placement?.reward.value ?? 0,
+    };
+  }
+
+  /** 只有完播（isEnded === true）才发奖；其余状态直接返回且不计数 */
+  async requestEnergyAd(): Promise<{
+    ok: boolean;
+    reason?: string;
+    status?: string;
+    code?: number;
+    energyAdded?: number;
+  }> {
+    const id: AdPlacementId = 'energy';
+    const placement = this.configs.ad.placements.find((p) => p.id === id);
+    if (!placement) return { ok: false, reason: 'unsupported' };
+    if (this.adInFlight) return { ok: false, reason: 'busy' };
+    const gate = this.adGateFor(id);
+    if (!gate.visible) {
+      this.track(EVENTS.adBlocked, { reason: gate.reason ?? 'unknown' });
+      return { ok: false, reason: gate.reason ?? 'policy' };
+    }
+
+    this.adInFlight = true;
+    this.track(EVENTS.adAttempt, { placement: id });
+    try {
+      const result = await this.platform.ad.show(id);
+      this.lastAdResult = { status: result.status, code: result.code ?? 0 };
+      if (result.status !== 'rewarded') {
+        this.track(EVENTS.adClose, { status: result.status, code: result.code ?? 0 });
+        return {
+          ok: false,
+          reason: result.status === 'closed' ? 'notEnded' : 'error',
+          status: result.status,
+          code: result.code,
+        };
+      }
+      const grant = grantAdReward({
+        save: this.save,
+        placement,
+        now: this.now(),
+        balance: this.configs.balance,
+        globalDailyCap: this.configs.ad.globalDailyCap,
+      });
+      if (!grant.ok) return { ok: false, reason: grant.reason };
+      this.apply(grant.save, 'ad');
+      this.track(EVENTS.adReward, { placement: id, energy: grant.energyAdded });
+      return { ok: true, energyAdded: grant.energyAdded, status: result.status };
+    } finally {
+      this.adInFlight = false;
+    }
+  }
+
+  /** 门禁/单实例取证：H5 shim 的创建与回调注册次数 */
+  adDebug(): Record<string, unknown> {
+    const stats = (globalThis as { __AD_STATS__?: Record<string, number> }).__AD_STATS__ ?? {};
+    return { ...stats, last: this.lastAdResult, state: this.adState('energy') };
+  }
+
+  private adGateFor(id: AdPlacementId): AdGateResult {
+    const placement = this.configs.ad.placements.find((p) => p.id === id);
+    const ctx: AdGateContext = {
+      platform: 'tt',
+      policy: this.configs.app.adPolicy,
+      enabled: placement?.enabled ?? false,
+      silentMoment: this.silentMoment,
+      silentBlock: placement?.silentBlock ?? true,
+      node: this.save.node,
+      minNode: placement?.minNode ?? 999,
+      dailyCap: placement?.dailyCap ?? 0,
+      adTotal: this.save.counters.adTotal,
+      adById: this.save.counters.adById,
+      globalDailyCap: this.configs.ad.globalDailyCap,
+      network: this.platform.device.network(),
+      availability: this.platform.ad.availability(id),
+      hideUntil: this.platform.ad.hideUntil(id),
+      now: this.now(),
+    };
+    return adGate(id, ctx);
+  }
+
   resetSave(): void {
     this.saveService.clearLocal();
     this.demoDayOffset = 0;
@@ -916,7 +1029,64 @@ export class App {
     this.emit();
   }
 
-  private apply(next: SaveV1, reason: 'settle' | 'manual' | 'hide' | 'purchase' | 'chore'): void {
+  /**
+   * 注销（M3）：清本地档/备份/同意/埋点队列/探针日志；有后端时 DELETE /account。
+   * 不删除：系统相册里已保存的图片（用户自行删除）、抖音账号本身。
+   */
+  async deleteAccount(): Promise<{
+    ok: boolean;
+    cloudConfigured: boolean;
+    cloudDeleted: boolean;
+    localCleared: boolean;
+    scope: string[];
+  }> {
+    const cloudConfigured = Boolean(this.configs.app.endpoints.api);
+    let cloudDeleted = false;
+    if (cloudConfigured) {
+      const auth = await this.platform.auth.login(true);
+      if (auth.ok) cloudDeleted = await this.platform.cloud.deleteAccount();
+      else console.warn('[account] code=LOGIN_FAILED', auth.error ?? '');
+    }
+    this.track(EVENTS.accountDelete, { cloud: cloudDeleted });
+    this.platform.analytics.clear?.();
+    this.platform.privacy.clearConsent();
+    this.platform.auth.clear();
+    this.platform.storage.remove('probe_log_v1');
+    this.saveService.clearLocal();
+    this.demoDayOffset = 0;
+    this.dialogQueue.length = 0;
+    this.dialogState = null;
+    this.silentMoment = false;
+    this.bookSession = null;
+    this.bookDef = null;
+    this.bookQuiz = null;
+    this.lastAdResult = null;
+    this.save = createNewSave({
+      now: this.platform.time.now(),
+      dayKey: this.platform.time.dayKey(),
+      appVersion: this.configs.app.version,
+      configVersion: this.configs.app.configVersion,
+      seed: Date.now(),
+    });
+    this.eventRng = this.save.meta.rngFlavor;
+    this.saveService.save(this.save, 'manual');
+    this.emit();
+    return {
+      ok: true,
+      cloudConfigured,
+      cloudDeleted,
+      localCleared: true,
+      scope: [
+        '本地存档与备份',
+        '隐私同意记录',
+        '埋点缓冲与登录 token',
+        '探针日志',
+        '云端存档/账号（配置后端时）',
+      ],
+    };
+  }
+
+  private apply(next: SaveV1, reason: 'settle' | 'manual' | 'hide' | 'purchase' | 'chore' | 'ad'): void {
     this.save = next;
     const result = this.saveService.save(next, reason);
     if (!result.ok) console.warn('[save]', result.error);

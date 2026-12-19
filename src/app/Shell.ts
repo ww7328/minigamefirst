@@ -13,7 +13,7 @@ import { BootScreen } from '../ui/screens/BootScreen';
 import { HomeScreen } from '../ui/screens/HomeScreen';
 import { SleepScreen } from '../ui/screens/SleepScreen';
 import { ShareScreen, type ShareTab } from '../ui/screens/ShareScreen';
-import { GrowthScreen, BookScreen, ChoreScreen, ShopScreen, AlbumScreen } from '../ui/screens/GrowthScreens';
+import { GrowthScreen, BookScreen, ChoreScreen, ShopScreen, AlbumScreen, AccountScreen } from '../ui/screens/GrowthScreens';
 import { ART_PRELOAD } from '../ui/artKeys';
 import type { SafeArea, ScreenContext, ScreenLike } from '../ui/screens/context';
 
@@ -70,6 +70,8 @@ export class Shell {
       goChore: () => this.showChore(),
       goShop: () => this.showShop(),
       goAlbum: () => this.showAlbum(),
+      goBoot: () => this.showBoot(),
+      goAccount: () => this.showAccount(),
     };
 
     // L0 资源预加载：失败不阻断，屏幕保留色块 fallback
@@ -152,6 +154,10 @@ export class Shell {
 
   showAlbum(): void {
     this.mount(new AlbumScreen(this.ctx), 'album');
+  }
+
+  showAccount(): void {
+    this.mount(new AccountScreen(this.ctx), 'account');
   }
 
   /** 门禁取证：当前屏幕与睡眠进度 */

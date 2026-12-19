@@ -258,6 +258,20 @@ export function installDiagnostics(shell: Shell, meta: DiagnosticsMeta): void {
     devReadyChores(): number {
       return shell.getApp().devReadyChores();
     },
+    /** M3：广告位配置（验证只有 energy 启用） */
+    adPlacements(): unknown {
+      return shell.getApp().configs.ad.placements.map((p) => ({
+        id: p.id,
+        enabled: p.enabled,
+        dailyCap: p.dailyCap,
+        minNode: p.minNode,
+        availability: shell.getApp().platform.ad.availability(p.id as 'energy'),
+      }));
+    },
+    /** M3：单实例/回调注册次数与最近结果 */
+    adDebug(): Record<string, unknown> {
+      return shell.getApp().adDebug();
+    },
     /** M2 门禁：埋点缓冲状态 */
     analytics(): Record<string, number> {
       const a = shell.getApp().platform.analytics as unknown as { stats?: () => Record<string, number>; pending?: () => number };

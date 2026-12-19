@@ -103,6 +103,8 @@ export interface PrivacyService {
   hasConsent(): boolean;
   requestConsent(): Promise<boolean>;
   openPolicy(): void;
+  /** 注销/撤回：清除同意记录，之后埋点重新丢弃 */
+  clearConsent(): void;
 }
 
 export interface AuthService {
@@ -139,6 +141,8 @@ export interface AnalyticsService {
   /** 崩溃上报：立即入队并发送（不等 10s 批量窗口） */
   reportCrash?(message: string, extra?: Record<string, string | number | boolean>): void;
   pending?(): number;
+  /** 注销：丢弃未发送队列，不再上报 */
+  clear?(): void;
 }
 
 /** 应用侧聚合，便于 DI 与平台契约测试 */

@@ -81,7 +81,10 @@ try {
   const layout = await page.evaluate(() => globalThis.__M0__.layout());
   const top = layout.safeArea.top ?? 0;
 
-  await click(375, 1058);
+  for (let i = 0; i < 3; i++) {
+    await click(375, 1058);
+    await sleep(250);
+  }
   await page.waitForFunction("globalThis.__M0__.debug().screen === 'home'", { timeout: 6000 });
   await sleep(600);
   await shot('m2-share-home.png');

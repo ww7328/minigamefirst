@@ -526,7 +526,9 @@ export function validateConfigBundle(raw: unknown, target: PlatformId): Validati
   if (!energy) err('ad.placements', '缺少 energy 位');
   else {
     if (energy.enabled !== true) err('ad.placements.energy.enabled', '必须启用');
-    if (energy.dailyCap !== 2) warn('ad.placements.energy.dailyCap', '抖音验收口径为 2（第 3 次提示用完）');
+    if (energy.dailyCap === undefined || !isNum(energy.dailyCap) || energy.dailyCap < 1 || energy.dailyCap > 2) {
+      err('ad.placements.energy.dailyCap', '必须在 1..2（默认 1，配置上限 2）');
+    }
     if (energy.minNode !== 2) warn('ad.placements.energy.minNode', '首日禁广应为 2');
     if (!isObj(energy.reward) || energy.reward.type !== 'energy') err('ad.placements.energy.reward', "type 必须为 'energy'");
   }

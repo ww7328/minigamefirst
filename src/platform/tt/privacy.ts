@@ -41,4 +41,8 @@ export class TtPrivacyService implements PrivacyService {
       /* ignore */
     }
   }
+
+  clearConsent(): void {
+    this.storage.remove(CONSENT_KEY);
+  }
 }

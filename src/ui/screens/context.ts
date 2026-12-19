@@ -32,6 +32,9 @@ export interface ScreenContext {
   goChore: () => void;
   goShop: () => void;
   goAlbum: () => void;
+  /** 注销后回到启动三屏 */
+  goBoot: () => void;
+  goAccount: () => void;
 }
 
 /** 所有屏幕的最小契约：输入由 Shell 统一分发，屏幕自己不监听宿主 */

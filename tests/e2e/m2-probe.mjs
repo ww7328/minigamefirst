@@ -59,7 +59,10 @@ try {
     await page.mouse.click(p.x, p.y);
     await sleep(180);
   };
-  await click(375, 1058);
+  for (let i = 0; i < 3; i++) {
+    await click(375, 1058);
+    await sleep(250);
+  }
   await page.waitForFunction("globalThis.__M0__.debug().screen === 'home'", { timeout: 8000 });
   await sleep(400);
 

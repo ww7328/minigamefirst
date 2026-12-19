@@ -22,6 +22,7 @@ export class HomeScreen {
   private toastTimer: ReturnType<typeof setTimeout> | null = null;
   private destroyed = false;
   private portrait: ExpressionPortrait | null = null;
+  private adBtn: Button | null = null;
 
   constructor(private readonly ctx: ScreenContext) {
     const { app, factory, safeArea, art } = ctx;
@@ -155,6 +156,23 @@ export class HomeScreen {
     this.view.addChild(growthBtn);
     applyButtonSkin(art, growthBtn, ART.btnSoft, ART.btnSoftDown, 12);
 
+    // M3：唯一激励视频入口（精力补充），门禁不可见时不渲染
+    const adBtn = new Button(factory, app.text('ad.energy.entry'), 560, safeArea.top + 268, {
+      w: 160,
+      h: 58,
+      bg: COLORS.accent,
+      bgPressed: COLORS.accentPressed,
+      color: '#fffaf2',
+      size: 21,
+    });
+    adBtn.onTap(() => {
+      void this.watchAd();
+    });
+    this.adBtn = adBtn;
+    this.buttons.push(adBtn);
+    this.view.addChild(adBtn);
+    applyButtonSkin(art, adBtn, ART.btnPrimary, ART.btnPrimaryDown, 12);
+
     const reset = new Button(factory, app.text('home.reset'), 265, 1232, {
       w: 220,
       h: 54,
@@ -193,6 +211,30 @@ export class HomeScreen {
     }
   }
 
+  private async watchAd(): Promise<void> {
+    const { app } = this.ctx;
+    const result = await app.requestEnergyAd();
+    if (result.ok) {
+      this.showToast(app.text('ad.energy.reward'));
+      app.platform.audio.playSfx('chime');
+      return;
+    }
+    const key =
+      result.reason === 'notEnded'
+        ? 'ad.energy.notEnded'
+        : result.reason === 'cap'
+          ? 'ad.energy.hidden.cap'
+          : result.reason === 'node'
+            ? 'ad.energy.hidden.node'
+            : result.reason === 'silent'
+              ? 'ad.energy.hidden.silent'
+              : result.reason === 'offline'
+                ? 'ad.energy.hidden.offline'
+                : 'ad.energy.hidden.error';
+    this.showToast(app.text(key));
+    this.refresh();
+  }
+
   private showToast(text: string): void {
     if (this.toastTimer) clearTimeout(this.toastTimer);
     if (this.toast) {
@@ -219,22 +261,27 @@ export class HomeScreen {
     sleepBtn?.setEnabled(vm.energy.v >= app.configs.sleep.cost.energy);
     const outdoorBtn = this.buttons[1];
     outdoorBtn?.setEnabled(outdoorStatus(app.getSave(), app.configs.outdoor).ok);
+    if (this.adBtn) {
+      const ad = app.adState('energy');
+      this.adBtn.visible = ad.visible;
+      this.adBtn.setEnabled(ad.visible);
+    }
   }
 
   hitButton(p: { x: number; y: number }): Button | null {
-    return this.buttons.find((b) => b.contains(p)) ?? null;
+    return this.buttons.find((b) => b.visible && b.contains(p)) ?? null;
   }
 
   onDown(p: { x: number; y: number }): void {
     for (const b of this.buttons) {
-      if (b.contains(p)) b.press();
+      if (b.visible && b.contains(p)) b.press();
       else b.cancel();
     }
   }
 
   onUp(p: { x: number; y: number }): void {
     for (const b of this.buttons) {
-      if (b.contains(p)) b.release();
+      if (b.visible && b.contains(p)) b.release();
       else b.cancel();
     }
   }
@@ -247,6 +294,8 @@ export class HomeScreen {
       node: this.ctx.app.getSave().node,
       stats: this.ctx.app.getSave().stats,
       art: this.ctx.art.stats,
+      ad: this.ctx.app.adState('energy'),
+      adDebug: this.ctx.app.adDebug(),
     };
   }
 

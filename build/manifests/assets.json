@@ -1,11 +1,11 @@
 {
   "version": "m2",
-  "generatedAt": "2026-12-19T02:33:32.241Z",
+  "generatedAt": "2026-12-19T03:54:09.252Z",
   "entries": [
     {
       "path": "assets/configs/ad.json",
-      "bytes": 1652,
-      "sha256": "b5c2351201945d5f6f3b78d01127af7943c5475024ae19041902855b19e76798",
+      "bytes": 1806,
+      "sha256": "7c6fe74c89608c1d560854175056a9be98f8456e6135bfef01475b5f9a7aff98",
       "bundle": "main"
     },
     {
@@ -16,8 +16,8 @@
     },
     {
       "path": "assets/configs/app.json",
-      "bytes": 327,
-      "sha256": "c199bbbdbf90249d8678c7dea6dda18ec8607a6872ec84e2af8d722ffc220b23",
+      "bytes": 325,
+      "sha256": "4201c2dae7472cca8d10d8cce43467197d555f29ad59d3d0c1869fcde5133d3a",
       "bundle": "main"
     },
     {
@@ -82,8 +82,8 @@
     },
     {
       "path": "assets/configs/text.json",
-      "bytes": 20078,
-      "sha256": "82702a0fffc2fb87b898cad93c8e861a4e25dfd2693a927ca2af4493ecf01c54",
+      "bytes": 22962,
+      "sha256": "e751caf16f085795d3f53a3bd04f914040ed3c22d05c4554ea3db3af6d92c0b3",
       "bundle": "main"
     },
     {

@@ -29,7 +29,7 @@ export interface WriteResult {
   error?: string;
 }
 
-export type SaveReason = 'settle' | 'purchase' | 'chore' | 'hide' | 'manual';
+export type SaveReason = 'settle' | 'purchase' | 'chore' | 'ad' | 'hide' | 'manual';
 
 /** FNV-1a 32bit，用于“写入后回读校验”，不用于安全用途 */
 export function fnv1a(input: string): string {

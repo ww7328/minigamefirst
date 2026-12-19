@@ -637,7 +637,95 @@ export class ShopScreen extends PanelScreen {
   }
 }
 
-/** 相册：页面列表（离屏 Canvas 导出）+ 记忆锚点 */
+/** 账号与数据：查看本地数据、二次确认注销（M3） */
+export class AccountScreen extends PanelScreen {
+  private confirm = false;
+  private done = false;
+  private deletion: Record<string, unknown> | null = null;
+
+  constructor(ctx: ScreenContext) {
+    super(ctx, 'account.title', () => ctx.goAlbum(), 'account.hint');
+    this.refresh();
+  }
+
+  refresh(): void {
+    if (this.destroyed) return;
+    this.clearLayer();
+    const { app } = this.ctx;
+    const save = app.getSave();
+
+    this.label(app.text('account.info', { n: String(save.node) }), 60, this.top + 200, { size: 28, weight: 'bold' });
+    this.label(app.text('account.local', { n: String(app.saveService.raw()?.length ?? 0) }), 60, this.top + 248, {
+      size: 22,
+      color: COLORS.sub,
+    });
+    this.label(app.text(app.configs.app.endpoints.api ? 'account.cloudOn' : 'account.cloudOff'), 60, this.top + 288, {
+      size: 22,
+      color: COLORS.sub,
+    });
+    this.label(app.text('account.scope'), 60, this.top + 350, {
+      size: 21,
+      color: COLORS.sub,
+      wordWrap: true,
+      wordWrapWidth: 620,
+      lineHeight: 32,
+    });
+
+    if (this.done) {
+      this.setStatus(app.text('account.deleted'));
+      this.addButton(app.text('account.doneButton'), 240, this.top + 900, 270, 78, () => this.ctx.goBoot(), {
+        size: 26,
+      });
+      return;
+    }
+
+    if (this.confirm) {
+      this.label(app.text('account.confirmTitle'), 60, this.top + 640, { size: 32, weight: 'bold', color: '#b4543c' });
+      this.label(app.text('account.confirmBody'), 60, this.top + 700, {
+        size: 22,
+        color: COLORS.sub,
+        wordWrap: true,
+        wordWrapWidth: 620,
+        lineHeight: 32,
+      });
+      this.addButton(app.text('account.confirm'), 60, this.top + 860, 300, 80, () => void this.doDelete(), {
+        size: 26,
+        bg: 0xb4543c,
+        skin: false,
+      });
+      this.addButton(app.text('account.cancel'), 390, this.top + 860, 300, 80, () => {
+        this.confirm = false;
+        this.refresh();
+      }, { size: 26, bg: COLORS.panelEdge, color: COLORS.ink });
+      return;
+    }
+
+    this.addButton(app.text('account.delete'), 60, this.top + 860, 630, 84, () => {
+      this.confirm = true;
+      this.refresh();
+    }, { size: 27, bg: 0xb4543c, skin: false });
+  }
+
+  private async doDelete(): Promise<void> {
+    this.deletion = await this.ctx.app.deleteAccount();
+    this.done = true;
+    this.confirm = false;
+    this.refresh();
+  }
+
+  override debugState(): Record<string, unknown> {
+    return {
+      ...super.debugState(),
+      confirm: this.confirm,
+      done: this.done,
+      deletion: this.deletion,
+      consented: this.ctx.app.hasConsent(),
+      node: this.ctx.app.getSave().node,
+      createdAt: this.ctx.app.getSave().createdAt,
+    };
+  }
+}
+
 export class AlbumScreen extends PanelScreen {
   constructor(ctx: ScreenContext) {
     super(ctx, 'growth.album', () => ctx.goGrowth(), 'album.hint');
@@ -679,6 +767,11 @@ export class AlbumScreen extends PanelScreen {
     }
 
     this.addButton(app.text('share.title'), 60, this.top + 1030, 290, 70, () => this.ctx.goShare('card'), {
+      size: 24,
+      bg: COLORS.panelEdge,
+      color: COLORS.ink,
+    });
+    this.addButton(app.text('account.title'), 370, this.top + 1030, 290, 70, () => this.ctx.goAccount(), {
       size: 24,
       bg: COLORS.panelEdge,
       color: COLORS.ink,

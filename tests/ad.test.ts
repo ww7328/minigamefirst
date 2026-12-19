@@ -53,21 +53,19 @@ describe('广告门禁（strict 单精力位）', () => {
     expect(adGate('energy', ctx({ hideUntil: NOW + 1 }))).toEqual({ visible: false, reason: 'error' });
   });
 
-  it('发奖：先计数后发奖、精力 clamp、第三次拒绝、纯函数', () => {
+  it('发奖：先计数后发奖、精力 clamp、当日第 2 次拒绝、纯函数', () => {
     const save = createNewSave({ now: NOW, dayKey: '2026-12-18', appVersion: 'a', configVersion: 'c' });
     save.energy.value = 90;
-    const first = grantAdReward({ save, placement: energy, now: NOW, balance: bundle.balance, globalDailyCap: 6 });
+    const first = grantAdReward({ save, placement: energy, now: NOW, balance: bundle.balance, globalDailyCap: 1 });
     if (!first.ok) throw new Error('first');
     expect(first.save.counters.adById.energy).toBe(1);
     expect(first.save.energy.value).toBe(100);
     expect(first.energyAdded).toBe(10);
     expect(save.energy.value).toBe(90);
 
-    const second = grantAdReward({ save: first.save, placement: energy, now: NOW, balance: bundle.balance, globalDailyCap: 6 });
-    expect(second.ok).toBe(true);
-    const third = grantAdReward({ save: second.ok ? second.save : first.save, placement: energy, now: NOW, balance: bundle.balance, globalDailyCap: 6 });
-    expect(third.ok).toBe(false);
-    if (!third.ok) expect(third.reason).toBe('cap');
+    const second = grantAdReward({ save: first.save, placement: energy, now: NOW, balance: bundle.balance, globalDailyCap: 1 });
+    expect(second.ok).toBe(false);
+    if (!second.ok) expect(second.reason).toBe('cap');
   });
 
   it('只有 energy 类型发奖；其余类型 unsupported', () => {

@@ -57,5 +57,10 @@ export const EVENTS = {
   shopBuy: 'shop_buy',
   albumExport: 'album_export',
   anchorAdd: 'anchor_add',
+  adAttempt: 'ad_attempt',
+  adClose: 'ad_close',
+  adReward: 'ad_reward',
+  adBlocked: 'ad_blocked',
+  accountDelete: 'account_delete',
   crash: 'crash',
 } as const;

@@ -145,6 +145,13 @@ try {
     `首屏非背景像素 ${(bootShot.ratio * 100).toFixed(1)}%；screen=${bootDebug.screen}，consented=${bootDebug.consented}`,
     { bootShot, bootDebug });
 
+  // 三屏启动：先过适龄提示，进入隐私页再测滚动
+  await h.click(375, 1058);
+  await sleep(250);
+  const privacyDebug = await h.debug();
+  push('M1-01b', '适龄提示 → 隐私政策（三屏第 2 屏）', privacyDebug.stepName === 'privacy' ? 'PASS' : 'FAIL',
+    `step=${privacyDebug.step}/${privacyDebug.stepName}`, privacyDebug);
+
   // ScrollView：drag 隐私正文，偏移必须 >0 且不误触发同意
   const beforeScroll = (await h.debug()).scrollOffset ?? 0;
   await h.drag(375, 800, 375, 640, 500, 10);
@@ -164,6 +171,12 @@ try {
     `blocked=${rejected.blocked}，screen=${rejected.screen}，consented=${rejected.consented}`,
     rejected);
 
+  // 隐私同意 → 用户协议 → 进入
+  await h.click(375, 1058);
+  await sleep(250);
+  const agreementDebug = await h.debug();
+  push('M1-03b', '隐私同意 → 用户协议（三屏第 3 屏）', agreementDebug.stepName === 'agreement' ? 'PASS' : 'FAIL',
+    `step=${agreementDebug.step}/${agreementDebug.stepName}`, agreementDebug);
   await h.click(375, 1058);
   await page.waitForFunction("globalThis.__M0__.debug().screen === 'home'", { timeout: 6000 });
   await sleep(500);
@@ -294,12 +307,18 @@ try {
   const reloadDebug = await h.debug();
   const consentKept = reloadDebug.consented === true;
   if (!consentKept) {
-    await h.click(375, 1058);
+    for (let i = 0; i < 3; i++) {
+      await h.click(375, 1058);
+      await sleep(220);
+    }
     await page.waitForFunction("globalThis.__M0__.debug().screen === 'home'", { timeout: 6000 });
     await sleep(300);
   } else {
-    // 已同意：启动壳仍展示，点同意进入
-    await h.click(375, 1058);
+    // 已同意：启动三屏仍展示，逐屏确认后进入
+    for (let i = 0; i < 3; i++) {
+      await h.click(375, 1058);
+      await sleep(220);
+    }
     await page.waitForFunction("globalThis.__M0__.debug().screen === 'home'", { timeout: 6000 });
     await sleep(300);
   }
@@ -316,7 +335,10 @@ try {
   // ================= 第四段：低端机降级（粒子减半、判定不变） =================
   const low = await openPage({ lowBench: true });
   const lh = helpers(low.page);
-  await lh.click(375, 1058);
+  for (let i = 0; i < 3; i++) {
+    await lh.click(375, 1058);
+    await sleep(220);
+  }
   await low.page.waitForFunction("globalThis.__M0__.debug().screen === 'home'", { timeout: 6000 });
   await sleep(300);
   const lowLayout = await lh.layout();

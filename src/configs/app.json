@@ -5,9 +5,9 @@
     "textKey": "app.splash",
     "image": "splash.png"
   },
-  "version": "0.5.0-m2-gameplay",
+  "version": "0.6.0-m3-monetization",
   "minBaseLib": "3.0.0",
-  "configVersion": "m2-share-2026-12-19",
+  "configVersion": "m3-2026-12-19",
   "adPolicy": "strict",
   "endpoints": {
     "config": "",

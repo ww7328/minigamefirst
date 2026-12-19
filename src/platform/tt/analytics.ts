@@ -63,6 +63,15 @@ export class TtAnalyticsService implements AnalyticsService {
     return this.lastReport;
   }
 
+  /** 注销：丢弃缓冲，不发送 */
+  clear(): void {
+    if (this.timer) {
+      clearTimeout(this.timer);
+      this.timer = null;
+    }
+    this.queue = [];
+  }
+
   flush(): void {
     if (this.timer) {
       clearTimeout(this.timer);

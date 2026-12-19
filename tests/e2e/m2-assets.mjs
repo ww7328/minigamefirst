@@ -88,7 +88,10 @@ try {
     );
 
   // 进入主界面
-  await click(375, 1058);
+  for (let i = 0; i < 3; i++) {
+    await click(375, 1058);
+    await sleep(250);
+  }
   await page.waitForFunction("globalThis.__M0__.debug().screen === 'home'", { timeout: 6000 });
   await sleep(900);
   const homeShot = await shot('m2-home-art.png');
