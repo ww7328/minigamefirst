@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-12-19T05:46:03.827Z",
+  "source": "H5 预览实拍 + 程序化排版",
+  "files": [
+    {
+      "path": "store/icon-512.png",
+      "bytes": 29018,
+      "sha256": "200544347436d1d08e1c54b0080f5d5ce0429ad2009cd177efc2b923bf9be61e",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "store/icon-1024.png",
+      "bytes": 67864,
+      "sha256": "c540c703818f144e41974b174f85f0cabc177399ec0cfc524774f6718cbf13f8",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "path": "store/splash-1080x1920.png",
+      "bytes": 565140,
+      "sha256": "efe263c3bc45b928f025c6fc6f2c1784f71d89ab95077c3e44179e4a59e4cf45",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "path": "store/cover-1080x1920.png",
+      "bytes": 776980,
+      "sha256": "8908362ea1aeffdf25ab9303965578aeb14974fd5ec38ae52b3a7215c52fe6c5",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "path": "store/screenshots/01-home-1080x1920.png",
+      "bytes": 321156,
+      "sha256": "0b94fe5eda9d2c3c73cfbd1a87850492e1b4b4decc6958450f3a5b34f447756e",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "path": "store/screenshots/01-home-750x1334.png",
+      "bytes": 290044,
+      "sha256": "b50f81aa3692c2da7ce6d478dd47f0646eea4c29845d4f45917afaed19355fd1",
+      "width": 750,
+      "height": 1334
+    },
+    {
+      "path": "store/screenshots/02-sleep-1080x1920.png",
+      "bytes": 395742,
+      "sha256": "3d1685196175aed5c2d70c4e68af8b669c5ed6934e5240e16a125dceff645245",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "path": "store/screenshots/02-sleep-750x1334.png",
+      "bytes": 332737,
+      "sha256": "3bacd51bcde31711ff8141865947b728a17314f5ec2bdee2a5c1e334850a181d",
+      "width": 750,
+      "height": 1334
+    },
+    {
+      "path": "store/screenshots/03-book-1080x1920.png",
+      "bytes": 164609,
+      "sha256": "0a14e677f7aafbc4cf363a725c1e2a78ef6379f9eb136037304a494907d8e97a",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "path": "store/screenshots/03-book-750x1334.png",
+      "bytes": 144662,
+      "sha256": "e6c0654023bd7cc865f978b251e86f423a9b6889bc6d67427094b6f6ccd92c67",
+      "width": 750,
+      "height": 1334
+    },
+    {
+      "path": "store/screenshots/04-emoji-1080x1920.png",
+      "bytes": 248261,
+      "sha256": "938c01e5b45f27f7be96de3269e82404827806539597ff3165a4288592063959",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "path": "store/screenshots/04-emoji-750x1334.png",
+      "bytes": 253638,
+      "sha256": "f89084fa1408263557a8746aa5db2ea7f2cac3d0829d10e39ca678dc38385e16",
+      "width": 750,
+      "height": 1334
+    }
+  ]
+}

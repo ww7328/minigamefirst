@@ -69,8 +69,7 @@ const ART_GROUPS = [
   { dir: 'album', pkg: 'album', root: 'subpackages/album/art' },
 ];
 
-function routeArt(rel) {
-  for (const g of ART_GROUPS) {
+function routeArt(rel) {  for (const g of ART_GROUPS) {
     if (rel === g.dir || rel.startsWith(`${g.dir}/`)) {
       return { pkg: g.pkg, dst: `${g.root}/${rel.slice(g.dir.length + 1)}` };
     }
@@ -160,6 +159,16 @@ async function buildAssets(outRoot) {
   return { entries: all, subpackages };
 }
 
+/** app.json 与图标随包落地：包内根路径可读，避免提审时“引用了但文件不存在” */
+async function copyPlatformAssets(outRoot) {
+  await copyFile(path.join(ROOT, 'src', 'configs', 'app.json'), path.join(outRoot, 'app.json'));
+  for (const file of ['icon.png', 'splash.png']) {
+    const src = path.join(ROOT, file);
+    if (!(await exists(src))) throw new Error(`缺少 ${file}：先运行 npm run store:assets 生成提审素材`);
+    await copyFile(src, path.join(outRoot, file));
+  }
+}
+
 async function exists(p) {
   try {
     await stat(p);
@@ -172,6 +181,9 @@ async function exists(p) {
 async function buildTt() {
   await rm(outRoot, { recursive: true, force: true });
   await mkdir(outRoot, { recursive: true });
+
+  // 平台入口与商店图标：app.json 引用根路径，必须随包存在
+  await copyPlatformAssets(outRoot);
 
   const outfile = path.join(outRoot, 'game.js');
   const result = await bundle('src/boot.ts', outfile, 'iife');
@@ -243,6 +255,7 @@ async function buildTt() {
 async function buildWeb() {
   await rm(outRoot, { recursive: true, force: true });
   await mkdir(outRoot, { recursive: true });
+  await copyPlatformAssets(outRoot);
   const outfile = path.join(outRoot, 'bundle.js');
   await bundle('src/boot.web.ts', outfile, 'iife');
   // 预览壳与抖音产物保持同一套相对路径：assets/** + subpackages/**

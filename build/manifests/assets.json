@@ -1,6 +1,6 @@
 {
   "version": "m2",
-  "generatedAt": "2026-12-19T03:54:09.252Z",
+  "generatedAt": "2026-12-19T05:46:32.013Z",
   "entries": [
     {
       "path": "assets/configs/ad.json",
@@ -82,8 +82,8 @@
     },
     {
       "path": "assets/configs/text.json",
-      "bytes": 22962,
-      "sha256": "e751caf16f085795d3f53a3bd04f914040ed3c22d05c4554ea3db3af6d92c0b3",
+      "bytes": 23093,
+      "sha256": "a81a825fdb7894648410d68d65ca9bae8c5b343b591a6eb7727603daf6efba38",
       "bundle": "main"
     },
     {

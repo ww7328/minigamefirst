@@ -35,7 +35,8 @@
     "gates:gameplay": "node tests/e2e/m2-gameplay.mjs",
     "gates:probe": "node tests/e2e/m2-probe.mjs",
     "probe:report": "node scripts/probe-report.mjs",
-    "gates:m3": "node tests/e2e/m3-gates.mjs"
+    "gates:m3": "node tests/e2e/m3-gates.mjs",
+    "store:assets": "node scripts/gen-store-assets.mjs"
   },
   "devDependencies": {
     "@types/node": "^24.10.12",

@@ -390,7 +390,7 @@ export class BookScreen extends PanelScreen {
 
     const explained = view.explained === true;
     this.addButton(
-      explained ? app.text('book.explained') : app.text('book.explain'),
+      explained ? app.text('book.explained') : app.text('book.explain.short'),
       60,
       this.top + 960,
       330,
@@ -402,8 +402,9 @@ export class BookScreen extends PanelScreen {
         }
         this.refresh();
       },
-      { size: 24, enabled: !explained, bg: explained ? COLORS.panelEdge : 0xb9c8a6, color: explained ? COLORS.ink : '#fffaf2' },
+      { size: 26, enabled: !explained, bg: explained ? COLORS.panelEdge : 0xb9c8a6, color: explained ? COLORS.ink : '#fffaf2' },
     );
+    this.label(app.text('book.explain.cost'), 72, this.top + 1052, { size: 20, color: COLORS.sub });
 
     this.addButton(
       app.text('book.page', { n: String(Math.min(page + 2, pages)) }),
