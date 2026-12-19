@@ -5,7 +5,7 @@
     "textKey": "app.splash",
     "image": "splash.png"
   },
-  "version": "0.4.1-m2-share",
+  "version": "0.5.0-m2-gameplay",
   "minBaseLib": "3.0.0",
   "configVersion": "m2-share-2026-12-19",
   "adPolicy": "strict",

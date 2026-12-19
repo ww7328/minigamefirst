@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "items": [
     {
       "id": "candy",
@@ -42,6 +42,32 @@
       "price": 20,
       "effects": { "knowledge": 3 },
       "minStage": "baby"
+    },
+    {
+      "id": "book_03",
+      "nameKey": "book.book_03.title",
+      "type": "book",
+      "price": 40,
+      "effects": { "knowledge": 4 },
+      "minStage": "kindergarten"
+    },
+    {
+      "id": "sticker",
+      "nameKey": "item.sticker.name",
+      "type": "consumable",
+      "price": 15,
+      "effects": { "mood": 6, "character": 1 },
+      "limitPerDay": 3,
+      "minStage": "kindergarten"
+    },
+    {
+      "id": "kite",
+      "nameKey": "item.kite.name",
+      "type": "toy",
+      "price": 60,
+      "effects": { "mood": 12, "vitality": 10, "bond": 3 },
+      "limitTotal": 1,
+      "minStage": "kindergarten"
     }
   ]
 }

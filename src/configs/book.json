@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "books": [
     {
       "id": "book_01",
@@ -23,10 +23,24 @@
       "pageKnowledge": 3,
       "quiz": [{ "textKey": "quiz.book_01.1", "correct": 0 }],
       "repeatFalloff": [1, 0.5, 0.25, 0.1]
+    },
+    {
+      "id": "book_03",
+      "titleKey": "book.book_03.title",
+      "stage": "kindergarten",
+      "price": 40,
+      "pages": 12,
+      "pageKnowledge": 4,
+      "quiz": [
+        { "textKey": "quiz.book_03.1", "correct": 0 },
+        { "textKey": "quiz.book_03.2", "correct": 1 }
+      ],
+      "repeatFalloff": [1, 0.5, 0.25, 0.1]
     }
   ],
   "dailyCap": 3,
   "explain": { "cost": 1, "multiplier": 2 },
   "bubble": { "everyPages": [2, 3], "timeoutMs": 4000 },
-  "minPageStayMs": 1500
+  "minPageStayMs": 1500,
+  "reward": { "mood": 2, "bond": 1 }
 }

@@ -214,16 +214,111 @@ export interface OutdoorConfig {
   variants: OutdoorVariant[];
 }
 
+/** 共读（T-06）：页数/知识/复读衰减全部来自配置 */
+export interface BookDef {
+  id: string;
+  titleKey: string;
+  stage: string;
+  price: number;
+  pages: number;
+  pageKnowledge: number;
+  quiz: Array<{ textKey: string; correct: number }>;
+  repeatFalloff: number[];
+}
+
+export interface BookConfig {
+  version: string;
+  books: BookDef[];
+  dailyCap: number;
+  explain: { cost: number; multiplier: number };
+  bubble: { everyPages: number[]; timeoutMs: number };
+  minPageStayMs: number;
+  reward?: { mood: number; bond: number };
+}
+
+export interface ChoreTaskDef {
+  id: string;
+  nameKey: string;
+  minStage: string;
+  durationMin: number;
+  coin: number;
+  character: number;
+  vitality: number;
+  energyCost: number;
+  failRate: number;
+  requires?: string[];
+}
+
+export interface ChoreConfig {
+  version: string;
+  tasks: ChoreTaskDef[];
+  maxConcurrent: number;
+  dailyCap: number;
+  boost: { adFactor: number; adDailyCap: number };
+  candyFinish: boolean;
+  repeatPenalty: number[];
+  failMood: number;
+}
+
+export interface ItemDef {
+  id: string;
+  nameKey: string;
+  type: string;
+  price: number;
+  effects: Record<string, number>;
+  minStage: string;
+  limitPerDay?: number;
+  limitTotal?: number;
+}
+
+export interface ItemConfig {
+  version: string;
+  items: ItemDef[];
+}
+
+export interface AlbumTemplate {
+  id: string;
+  layout: string;
+  t1?: string;
+  t2?: string;
+  t3?: string;
+  t4?: string;
+  t5?: string;
+  t6?: string;
+  t7?: string;
+  t8?: string;
+  t9?: string;
+  background: string;
+  titleKey: string;
+  bodyKey: string;
+  slots: string[];
+}
+
+export interface AlbumRule {
+  stage: string;
+  node: number;
+  cond: Condition[];
+  count: number;
+  templatePool: string[];
+}
+
+export interface AlbumConfig {
+  version: string;
+  templates: AlbumTemplate[];
+  rules: AlbumRule[];
+  share: { width: number; height: number };
+}
+
 export interface RawConfigBundle {
   balance: BalanceConfig;
   stage: StageConfig;
   sleep: SleepConfig;
-  book: Record<string, unknown>;
-  chore: Record<string, unknown>;
-  item: Record<string, unknown>;
+  book: BookConfig;
+  chore: ChoreConfig;
+  item: ItemConfig;
   event: EventConfig;
   dialog: DialogConfig;
-  album: Record<string, unknown>;
+  album: AlbumConfig;
   outdoor: OutdoorConfig;
   ad: AdConfig;
   text: TextConfig;

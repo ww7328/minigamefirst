@@ -5,6 +5,7 @@ import { createTtPlatform } from './platform/tt';
 import { createTtTouchSource } from './platform/tt/touch';
 import { getTT } from './platform/tt/tt';
 import { installDiagnostics } from './ui/diagnostics';
+import { installDeviceProbe } from './dev/deviceProbe';
 
 export interface BootResult {
   shell: Shell;
@@ -50,6 +51,8 @@ export async function startGame(meta: { entry: string; builtAt: string }): Promi
   });
 
   shell.showBoot();
+  // 真机验收探针：默认只挂在 __PROBE__，开启后才写 storage / 打日志
+  installDeviceProbe(shell);
   installDiagnostics(shell, { pixiVersion: '7.4.2', entry: meta.entry, builtAt: meta.builtAt });
   return { shell, app };
 }

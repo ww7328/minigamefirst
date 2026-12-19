@@ -1,8 +1,8 @@
 import type { EventEffects, StatKey } from '../../core/configTypes';
 import type { SaveV1 } from '../../data/SaveSchema';
+import { addAnchor } from '../anchor/anchor';
 
 const STAT_KEYS: StatKey[] = ['bond', 'knowledge', 'vitality', 'mood', 'character'];
-const ANCHOR_CAP = 50;
 
 export interface EffectLimits {
   vitality: { min: number; cap: number };
@@ -51,14 +51,17 @@ export function applyEffects(save: SaveV1, effects: EventEffects, limits: Effect
     }
   }
   if (effects.anchor) {
-    out.anchors.push({
+    // 锚点统一走 anchor 模块：9 类白名单 + 上限 18 + 优先级淘汰
+    const next = addAnchor(out, {
       id: effects.anchor.id,
       type: effects.anchor.type,
-      value: effects.anchor.value ?? '',
+      value: effects.anchor.value,
       node: out.node,
     });
-    if (out.anchors.length > ANCHOR_CAP) out.anchors.splice(0, out.anchors.length - ANCHOR_CAP);
-    applied.push(`anchor.${effects.anchor.id}`);
+    if (next.added) {
+      applied.push(`anchor.${effects.anchor.id}`);
+      out.anchors = next.save.anchors;
+    }
   }
   if (effects.item) {
     if (effects.item.id === 'candy') out.inventory.candy += effects.item.n;

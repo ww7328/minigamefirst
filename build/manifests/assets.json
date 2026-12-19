@@ -1,6 +1,6 @@
 {
   "version": "m2",
-  "generatedAt": "2026-12-19T01:16:52.383Z",
+  "generatedAt": "2026-12-19T02:33:32.241Z",
   "entries": [
     {
       "path": "assets/configs/ad.json",
@@ -10,14 +10,14 @@
     },
     {
       "path": "assets/configs/album.json",
-      "bytes": 1142,
-      "sha256": "4dbe6e0738d60948b70bfde73099222f555682111496852f4697f013a97db6da",
+      "bytes": 1872,
+      "sha256": "b5f6508d9b482ffda3988c963f7dbad11662058e1fcad35406f2447da5e32d45",
       "bundle": "main"
     },
     {
       "path": "assets/configs/app.json",
-      "bytes": 324,
-      "sha256": "e902a17eafb348969be12ee1e151cc30af500d4af1cdf0645f1ce4cfcfa62175",
+      "bytes": 327,
+      "sha256": "c199bbbdbf90249d8678c7dea6dda18ec8607a6872ec84e2af8d722ffc220b23",
       "bundle": "main"
     },
     {
@@ -28,32 +28,32 @@
     },
     {
       "path": "assets/configs/book.json",
-      "bytes": 793,
-      "sha256": "2dd7e4b439922bec766cdf84f745f7858f48acac1d6ab940328c889196634d71",
+      "bytes": 1179,
+      "sha256": "7ab3a4fa5277e2e762c2a601f66ccbbe348cdb62751a7df6f164164a2391c428",
       "bundle": "main"
     },
     {
       "path": "assets/configs/chore.json",
-      "bytes": 717,
-      "sha256": "5b9cb89984ed4bd433b6270e260b0cfee9bf645238bc6b9eb81b4c586dca943f",
+      "bytes": 1271,
+      "sha256": "10b921cd42ab0f89e7c2967219820864ab9f1ddabb12c7ada8c7bc224d7b08eb",
       "bundle": "main"
     },
     {
       "path": "assets/configs/dialog.json",
-      "bytes": 1085,
-      "sha256": "e8b93a98f9bed31b4d66237b052730bccb786e8d4be625ebbbfaef637d93dcf4",
+      "bytes": 2914,
+      "sha256": "7b918883c72d3874f389356ef65401f95888c62b9d404a663afc2e42b701f5fd",
       "bundle": "main"
     },
     {
       "path": "assets/configs/event.json",
-      "bytes": 1770,
-      "sha256": "b74e8dbb946e74fac10af38bee8dada3554e5791509bbfee1172e3c5f336af69",
+      "bytes": 4173,
+      "sha256": "da8b7414820aa817adaf46a5ca6c283fc5f066288e19e6a04eb97208b3acde28",
       "bundle": "main"
     },
     {
       "path": "assets/configs/item.json",
-      "bytes": 997,
-      "sha256": "4681d0717d17e3c917bdaae37f033ff5dd14e84999f2654ba2ad999af4a87c84",
+      "bytes": 1633,
+      "sha256": "b05d9f6ad1e886ef5b9ae91652d394604930ea136820489e3bf09aefe7e4581f",
       "bundle": "main"
     },
     {
@@ -82,8 +82,8 @@
     },
     {
       "path": "assets/configs/text.json",
-      "bytes": 12722,
-      "sha256": "f1d51a336ab6a20b654a1eea753a520fbae0565dc28e572d4a9ab965659fc672",
+      "bytes": 20078,
+      "sha256": "82702a0fffc2fb87b898cad93c8e861a4e25dfd2693a927ca2af4493ecf01c54",
       "bundle": "main"
     },
     {

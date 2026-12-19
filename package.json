@@ -1,8 +1,8 @@
 {
   "name": "minigamefirst",
   "private": true,
-  "version": "0.4.1-m2-share",
-  "description": "回家吃饭 · M2 素材批次（绘本底 + 表情包魂：程序化美术与音频资产接入）",
+  "version": "0.5.0-m2-gameplay",
+  "description": "回家吃饭 · M2 玩法批次（共读/家务/商店/事件 DSL/锚点/相册导出/埋点）",
   "type": "module",
   "scripts": {
     "build:tt": "node build/build.mjs --target tt --mode release",
@@ -31,7 +31,10 @@
     "gen:art": "node scripts/gen-art.mjs",
     "gen:audio": "node scripts/gen-audio.mjs",
     "gates:m2": "node tests/e2e/m2-assets.mjs",
-    "gates:share": "node tests/e2e/m2-share.mjs"
+    "gates:share": "node tests/e2e/m2-share.mjs",
+    "gates:gameplay": "node tests/e2e/m2-gameplay.mjs",
+    "gates:probe": "node tests/e2e/m2-probe.mjs",
+    "probe:report": "node scripts/probe-report.mjs"
   },
   "devDependencies": {
     "@types/node": "^24.10.12",

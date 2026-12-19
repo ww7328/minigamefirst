@@ -533,6 +533,342 @@
     },
     "home.card": {
       "zh": "分享卡"
+    },
+    "book.book_03.title": {
+      "zh": "幼儿园的一天"
+    },
+    "quiz.book_03.1": {
+      "zh": "早上先做什么？"
+    },
+    "quiz.book_03.2": {
+      "zh": "放学谁来接？"
+    },
+    "book.page": {
+      "zh": "第 {n} 页"
+    },
+    "book.hint": {
+      "zh": "轻轻点一下，翻到下一页"
+    },
+    "book.explain": {
+      "zh": "讲一讲（精力 -1，知识 ×2）"
+    },
+    "book.explained": {
+      "zh": "这页已经讲过了"
+    },
+    "book.noEnergy": {
+      "zh": "精力不够，先歇一会儿"
+    },
+    "book.tooFast": {
+      "zh": "等他看完这一页"
+    },
+    "book.quiz": {
+      "zh": "今天读懂了什么？"
+    },
+    "book.quiz.opt.0": {
+      "zh": "记住了画面"
+    },
+    "book.quiz.opt.1": {
+      "zh": "说出了名字"
+    },
+    "book.quiz.opt.2": {
+      "zh": "只想睡觉"
+    },
+    "book.done": {
+      "zh": "读完啦，知识 +{n}"
+    },
+    "book.capped": {
+      "zh": "今天读得够多了"
+    },
+    "book.notOwned": {
+      "zh": "还没有这本书"
+    },
+    "book.lockedStage": {
+      "zh": "这本书不是这个阶段的"
+    },
+    "book.bubble": {
+      "zh": "这里他多看了一眼"
+    },
+    "book.finish": {
+      "zh": "合上书"
+    },
+    "book.quizRight": {
+      "zh": "答对了，他记住了"
+    },
+    "book.quizWrong": {
+      "zh": "没关系，明天再读"
+    },
+    "book.cover": {
+      "zh": "开始读"
+    },
+    "book.back": {
+      "zh": "返回"
+    },
+    "chore.feed_pet.name": {
+      "zh": "喂小仓鼠"
+    },
+    "chore.wash_cup.name": {
+      "zh": "洗自己的杯子"
+    },
+    "chore.title": {
+      "zh": "家务"
+    },
+    "chore.hint": {
+      "zh": "派一件事，过一会儿再来收"
+    },
+    "chore.dispatch": {
+      "zh": "派给他"
+    },
+    "chore.claim": {
+      "zh": "收下结果"
+    },
+    "chore.running": {
+      "zh": "进行中"
+    },
+    "chore.ready": {
+      "zh": "可以收了"
+    },
+    "chore.done": {
+      "zh": "已完成"
+    },
+    "chore.fail": {
+      "zh": "没做好，但也是经历"
+    },
+    "chore.cap": {
+      "zh": "今天做够了"
+    },
+    "chore.energy": {
+      "zh": "精力不够"
+    },
+    "chore.locked": {
+      "zh": "先完成前置家务"
+    },
+    "chore.stage": {
+      "zh": "再长大一点"
+    },
+    "chore.concurrent": {
+      "zh": "同时做不了这么多"
+    },
+    "chore.result": {
+      "zh": "金币 +{n}"
+    },
+    "chore.candy": {
+      "zh": "用糖果提前完成"
+    },
+    "chore.noCandy": {
+      "zh": "没有糖果了"
+    },
+    "chore.back": {
+      "zh": "返回"
+    },
+    "shop.title": {
+      "zh": "小店"
+    },
+    "shop.hint": {
+      "zh": "用金币换一点小确幸"
+    },
+    "shop.buy": {
+      "zh": "买"
+    },
+    "shop.owned": {
+      "zh": "已拥有"
+    },
+    "shop.noCoin": {
+      "zh": "金币不够"
+    },
+    "shop.limitDay": {
+      "zh": "今天买够了"
+    },
+    "shop.limitTotal": {
+      "zh": "只能拥有一件"
+    },
+    "shop.stage": {
+      "zh": "还没到年龄"
+    },
+    "shop.failed": {
+      "zh": "买不了"
+    },
+    "shop.bought": {
+      "zh": "买到了"
+    },
+    "shop.back": {
+      "zh": "返回"
+    },
+    "album.title": {
+      "zh": "相册"
+    },
+    "album.hint": {
+      "zh": "每一页都是他长大的证据"
+    },
+    "album.empty": {
+      "zh": "还没有照片，先过一天吧"
+    },
+    "album.export": {
+      "zh": "存这一页"
+    },
+    "album.saved": {
+      "zh": "已保存到相册"
+    },
+    "album.denied": {
+      "zh": "需要相册权限，请在设置里允许"
+    },
+    "album.failed": {
+      "zh": "保存失败，请稍后重试"
+    },
+    "album.anchors": {
+      "zh": "记忆锚点"
+    },
+    "album.anchorEmpty": {
+      "zh": "还没有记住什么"
+    },
+    "album.node": {
+      "zh": "第 {n} 天"
+    },
+    "album.footer": {
+      "zh": "回家吃饭 · 第 {n} 天"
+    },
+    "album.kg_day.title": {
+      "zh": "幼儿园的第一天"
+    },
+    "album.kg_day.body": {
+      "zh": "他背着书包，回头看了你一眼。"
+    },
+    "album.back": {
+      "zh": "返回"
+    },
+    "anchor.first_night": {
+      "zh": "第一夜"
+    },
+    "anchor.first_word": {
+      "zh": "第一次开口"
+    },
+    "anchor.first_step": {
+      "zh": "第一步"
+    },
+    "anchor.first_smile": {
+      "zh": "第一次笑出声"
+    },
+    "anchor.first_book": {
+      "zh": "第一本书"
+    },
+    "anchor.first_share": {
+      "zh": "第一次分享"
+    },
+    "anchor.first_school": {
+      "zh": "第一天上幼儿园"
+    },
+    "anchor.first_friend": {
+      "zh": "第一个朋友"
+    },
+    "anchor.first_dream": {
+      "zh": "第一个梦"
+    },
+    "anchor.unknown": {
+      "zh": "一段记忆"
+    },
+    "growth.title": {
+      "zh": "成长"
+    },
+    "growth.hint": {
+      "zh": "今天想做点什么？"
+    },
+    "growth.read": {
+      "zh": "共读"
+    },
+    "growth.chore": {
+      "zh": "家务"
+    },
+    "growth.shop": {
+      "zh": "商店"
+    },
+    "growth.album": {
+      "zh": "相册"
+    },
+    "growth.back": {
+      "zh": "返回"
+    },
+    "growth.locked": {
+      "zh": "还没到这个时候"
+    },
+    "growth.node": {
+      "zh": "第 {n} 天"
+    },
+    "growth.anchors": {
+      "zh": "记忆 {n} 条"
+    },
+    "home.growth": {
+      "zh": "成长"
+    },
+    "dialog.d_first_book.l1": {
+      "zh": "他指着书页，等你再讲一遍。"
+    },
+    "dialog.d_first_book.l2": {
+      "zh": "灯有点暗了，他的眼睛还亮着。"
+    },
+    "dialog.d_first_book.choice.more": {
+      "zh": "再讲一页"
+    },
+    "dialog.d_first_book.choice.sleep": {
+      "zh": "明天再讲"
+    },
+    "dialog.d_first_chore.l1": {
+      "zh": "他端着水壶，走得比平时慢。"
+    },
+    "dialog.d_first_chore.l2": {
+      "zh": "叶子上的水珠，他看了很久。"
+    },
+    "dialog.d_first_chore.choice.praise": {
+      "zh": "夸他做得好"
+    },
+    "dialog.d_kg_enter.l1": {
+      "zh": "幼儿园门口，他攥着你的手指。"
+    },
+    "dialog.d_kg_enter.l2": {
+      "zh": "老师蹲下来，和他平视。"
+    },
+    "dialog.d_kg_enter.choice.wave": {
+      "zh": "挥手说再见"
+    },
+    "dialog.d_kg_enter.choice.watch": {
+      "zh": "在门口再看一会儿"
+    },
+    "dialog.d_kg_word.l1": {
+      "zh": "他忽然说了一个新词。"
+    },
+    "dialog.d_kg_word.l2": {
+      "zh": "你愣了一下，才反应过来他在叫你。"
+    },
+    "dialog.d_kg_word.choice.answer": {
+      "zh": "认真回应他"
+    },
+    "dialog.d_kg_word.choice.laugh": {
+      "zh": "笑出声来"
+    },
+    "dialog.d_kg_friend.l1": {
+      "zh": "他提起一个小朋友的名字。"
+    },
+    "dialog.d_kg_friend.l2": {
+      "zh": "这是他第一次主动说起别人。"
+    },
+    "dialog.d_kg_friend.choice.invite": {
+      "zh": "约他来家里玩"
+    },
+    "dialog.d_kg_graduate.l1": {
+      "zh": "一年过去，书包带子短了一截。"
+    },
+    "dialog.d_kg_graduate.l2": {
+      "zh": "他跑过来，抱住了你的腿。"
+    },
+    "dialog.d_kg_graduate.choice.hug": {
+      "zh": "蹲下来抱抱他"
+    },
+    "item.sticker.name": {
+      "zh": "贴纸"
+    },
+    "item.kite.name": {
+      "zh": "小风筝"
+    },
+    "growth.continue": {
+      "zh": "继续"
     }
   }
 }

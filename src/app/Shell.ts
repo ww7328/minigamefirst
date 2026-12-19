@@ -13,6 +13,7 @@ import { BootScreen } from '../ui/screens/BootScreen';
 import { HomeScreen } from '../ui/screens/HomeScreen';
 import { SleepScreen } from '../ui/screens/SleepScreen';
 import { ShareScreen, type ShareTab } from '../ui/screens/ShareScreen';
+import { GrowthScreen, BookScreen, ChoreScreen, ShopScreen, AlbumScreen } from '../ui/screens/GrowthScreens';
 import { ART_PRELOAD } from '../ui/artKeys';
 import type { SafeArea, ScreenContext, ScreenLike } from '../ui/screens/context';
 
@@ -64,6 +65,11 @@ export class Shell {
       goHome: () => this.showHome(),
       goSleep: () => this.showSleep(),
       goShare: (tab) => this.showShare(tab),
+      goGrowth: () => this.showGrowth(),
+      goBook: () => this.showBook(),
+      goChore: () => this.showChore(),
+      goShop: () => this.showShop(),
+      goAlbum: () => this.showAlbum(),
     };
 
     // L0 资源预加载：失败不阻断，屏幕保留色块 fallback
@@ -78,7 +84,10 @@ export class Shell {
     this.input.start();
 
     // 切后台：强写存档（T-02）；切回：补做跨日与事件，不推进节点
-    opts.app.platform.device.onHide(() => opts.app.handleHide());
+    opts.app.platform.device.onHide(() => {
+      opts.app.handleHide();
+      opts.app.platform.analytics.flush();
+    });
     opts.app.platform.device.onShow(() => opts.app.handleShow());
   }
 
@@ -125,6 +134,26 @@ export class Shell {
     this.mount(new ShareScreen(this.ctx, tab), 'share');
   }
 
+  showGrowth(): void {
+    this.mount(new GrowthScreen(this.ctx), 'growth');
+  }
+
+  showBook(): void {
+    this.mount(new BookScreen(this.ctx), 'book');
+  }
+
+  showChore(): void {
+    this.mount(new ChoreScreen(this.ctx), 'chore');
+  }
+
+  showShop(): void {
+    this.mount(new ShopScreen(this.ctx), 'shop');
+  }
+
+  showAlbum(): void {
+    this.mount(new AlbumScreen(this.ctx), 'album');
+  }
+
   /** 门禁取证：当前屏幕与睡眠进度 */
   debugState(): Record<string, unknown> {
     return { screen: this.currentName, ...(this.current?.debugState?.() ?? {}) };
@@ -133,9 +162,9 @@ export class Shell {
   private mount(next: ScreenLike, name: string): void {
     this.currentName = name;
     this.render.setBackground(name === 'sleep' ? 0x22242e : 0xf4ece1);
-    // BGM 单轨：主界面播放，哄睡让位给白噪音；切回主界面再淡入
+    // BGM 单轨：主界面（含成长子页）播放，哄睡让位给白噪音；切回主界面再淡入
     const audio = this.opts.app.platform.audio;
-    if (name === 'home') {
+    if (name !== 'sleep' && name !== 'boot') {
       audio.stopWhiteNoise?.(200);
       audio.playBgm('home', { fadeMs: 300 });
     } else if (name === 'sleep') {

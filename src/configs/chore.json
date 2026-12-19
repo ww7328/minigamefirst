@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "tasks": [
     {
       "id": "water_plant",
@@ -23,6 +23,30 @@
       "energyCost": 8,
       "failRate": 0.08,
       "requires": ["water_plant"]
+    },
+    {
+      "id": "feed_pet",
+      "nameKey": "chore.feed_pet.name",
+      "minStage": "kindergarten",
+      "durationMin": 15,
+      "coin": 12,
+      "character": 2,
+      "vitality": 1,
+      "energyCost": 6,
+      "failRate": 0.06,
+      "requires": ["water_plant"]
+    },
+    {
+      "id": "wash_cup",
+      "nameKey": "chore.wash_cup.name",
+      "minStage": "kindergarten",
+      "durationMin": 25,
+      "coin": 20,
+      "character": 3,
+      "vitality": 2,
+      "energyCost": 9,
+      "failRate": 0.12,
+      "requires": ["tidy_toys"]
     }
   ],
   "maxConcurrent": 4,

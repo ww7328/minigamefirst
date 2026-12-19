@@ -24,12 +24,36 @@ export const EMOJI_FILES: Record<string, string> = {
   beg: 'subpackages/emoji/art/emoji-beg.png',
 };
 
+export type AlbumErrorCode =
+  | 'NO_HOST'
+  | 'CANVAS_UNAVAILABLE'
+  | 'CTX_UNAVAILABLE'
+  | 'TEMPLATE_LOAD_FAILED'
+  | 'EMOJI_LOAD_FAILED'
+  | 'SUBPACKAGE_FAILED'
+  | 'EXPORT_FAILED'
+  | 'AUTH_DENIED'
+  | 'SAVE_UNSUPPORTED'
+  | 'SAVE_FAILED';
+
 export interface ExportResult {
   ok: boolean;
   path?: string;
   authDenied?: boolean;
   reason?: string;
   bytes?: number;
+  /** 可读错误码：真机日志与验收清单按它判定失败类型 */
+  code?: AlbumErrorCode;
+}
+
+/** 失败统一出口：控制台保留可检索的 `[album] code=...` 行 */
+function fail(
+  code: AlbumErrorCode,
+  reason: string,
+  extra: Partial<ExportResult> = {},
+): ExportResult {
+  console.warn(`[album] code=${code} reason=${reason}`);
+  return { ok: false, code, reason, ...extra };
 }
 
 interface HostImage {
@@ -83,7 +107,7 @@ async function ensureAssetReady(path: string): Promise<void> {
   if (!path.startsWith('subpackages/')) return;
   const name = path.split('/')[1] ?? '';
   const ok = await loadSubpackage(name);
-  if (!ok) throw new Error(`分包 ${name} 下载失败`);
+  if (!ok) throw new Error(`SUBPACKAGE_FAILED:${name}`);
 }
 
 function callHost(
@@ -121,10 +145,10 @@ function canvasToPath(canvas: HostCanvas, host: Record<string, unknown>): Promis
           fileType: 'jpg',
           quality: 0.92,
           success: (res) => resolve({ ok: true, path: res.tempFilePath }),
-          fail: (err) => resolve({ ok: false, reason: String((err as { errMsg?: string })?.errMsg ?? err) }),
+          fail: (err) => resolve(fail('EXPORT_FAILED', String((err as { errMsg?: string })?.errMsg ?? err))),
         });
       } catch (err) {
-        resolve({ ok: false, reason: String(err) });
+        resolve(fail('EXPORT_FAILED', String(err)));
       }
     });
   }
@@ -134,13 +158,13 @@ function canvasToPath(canvas: HostCanvas, host: Record<string, unknown>): Promis
       if (url.startsWith('data:image/')) {
         return Promise.resolve({ ok: true, path: url, bytes: Math.round((url.length * 3) / 4) });
       }
-      return Promise.resolve({ ok: false, reason: 'toDataURL 未返回图片数据' });
+      return Promise.resolve(fail('EXPORT_FAILED', 'toDataURL 未返回图片数据'));
     } catch (err) {
-      return Promise.resolve({ ok: false, reason: String(err) });
+      return Promise.resolve(fail('EXPORT_FAILED', String(err)));
     }
   }
   void host;
-  return Promise.resolve({ ok: false, reason: '宿主 canvas 不支持导出' });
+  return Promise.resolve(fail('EXPORT_FAILED', '宿主 canvas 不支持导出'));
 }
 
 /** 相册权限：先读 getSetting，明确拒绝才 authorize；仍失败则标记 authDenied */
@@ -171,23 +195,23 @@ async function ensureAlbumPermission(host: Record<string, unknown>): Promise<{ g
 /** 保存到相册：权限 → 保存 → 失败分类（授权拒绝 / 其他失败），都返回可展示的原因 */
 export async function saveCanvasToAlbum(canvas: HostCanvas): Promise<ExportResult> {
   const host = getTT() as Record<string, unknown> | null;
-  if (!host) return { ok: false, reason: '无宿主环境' };
+  if (!host) return fail('NO_HOST', '无宿主环境');
   const exported = await canvasToPath(canvas, host);
-  if (!exported.ok || !exported.path) return { ok: false, reason: exported.reason ?? '导出失败' };
+  if (!exported.ok || !exported.path) return exported;
 
   const perm = await ensureAlbumPermission(host);
-  if (!perm.granted) return { ok: false, authDenied: true, reason: 'authDenied', path: exported.path };
+  if (!perm.granted) return fail('AUTH_DENIED', 'authDenied', { authDenied: true, path: exported.path });
 
   if (!host.saveImageToPhotosAlbum) {
-    return { ok: false, reason: '宿主不支持 saveImageToPhotosAlbum', path: exported.path };
+    return fail('SAVE_UNSUPPORTED', '宿主不支持 saveImageToPhotosAlbum', { path: exported.path });
   }
   const saved = await callHost(host, 'saveImageToPhotosAlbum', { filePath: exported.path });
   if (saved.ok) return { ok: true, path: exported.path, bytes: exported.bytes };
   const msg = String((saved.err as { errMsg?: string })?.errMsg ?? saved.err ?? 'saveFailed');
   if (/auth|deny|denied|permission/i.test(msg)) {
-    return { ok: false, authDenied: true, reason: msg, path: exported.path };
+    return fail('AUTH_DENIED', msg, { authDenied: true, path: exported.path });
   }
-  return { ok: false, reason: msg, path: exported.path };
+  return fail('SAVE_FAILED', msg, { path: exported.path });
 }
 
 const FONT = '"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif';
@@ -215,13 +239,13 @@ export interface EmojiExportOptions {
 export async function composeEmoji(gender: Gender, emojiId: string, opts: EmojiExportOptions = {}): Promise<ExportResult> {
   void gender; // 男女共用同一批表情（皮肤差分待真人资产）
   const file = opts.file ?? EMOJI_FILES[emojiId];
-  if (!file) return { ok: false, reason: `未知表情：${emojiId}` };
+  if (!file) return fail('EMOJI_LOAD_FAILED', `未知表情：${emojiId}`);
   const canvas = createCanvas();
-  if (!canvas) return { ok: false, reason: '无法创建画布' };
+  if (!canvas) return fail('CANVAS_UNAVAILABLE', '无法创建画布');
   canvas.width = 1080;
   canvas.height = 1080;
   const ctx = canvas.getContext('2d');
-  if (!ctx) return { ok: false, reason: '2d context 不可用' };
+  if (!ctx) return fail('CTX_UNAVAILABLE', '2d context 不可用');
 
   ctx.fillStyle = '#f7efe4';
   ctx.fillRect(0, 0, 1080, 1080);
@@ -235,7 +259,8 @@ export async function composeEmoji(gender: Gender, emojiId: string, opts: EmojiE
     const img = await loadImage(file);
     drawContain(ctx, img, 540, 500, 760, 720);
   } catch (err) {
-    return { ok: false, reason: `表情图加载失败：${(err as Error).message}` };
+    const message = (err as Error).message ?? String(err);
+    return fail(message.startsWith('SUBPACKAGE_FAILED') ? 'SUBPACKAGE_FAILED' : 'EMOJI_LOAD_FAILED', `表情图加载失败：${message}`);
   }
 
   if (opts.caption) {
@@ -258,11 +283,11 @@ export interface CardExportOptions {
 export async function composeShareCard(save: SaveV1, templateId: string, opts: CardExportOptions = {}): Promise<ExportResult> {
   void templateId; // 当前只有一张模板；多模板时按 id 映射到 album 分包文件
   const canvas = createCanvas();
-  if (!canvas) return { ok: false, reason: '无法创建画布' };
+  if (!canvas) return fail('CANVAS_UNAVAILABLE', '无法创建画布');
   canvas.width = CARD_SIZE.width;
   canvas.height = CARD_SIZE.height;
   const ctx = canvas.getContext('2d');
-  if (!ctx) return { ok: false, reason: '2d context 不可用' };
+  if (!ctx) return fail('CTX_UNAVAILABLE', '2d context 不可用');
 
   try {
     await ensureAssetReady(CARD_TEMPLATE);
@@ -274,7 +299,8 @@ export async function composeShareCard(save: SaveV1, templateId: string, opts: C
       drawContain(ctx, emoji, 540, 820, 700, 700);
     }
   } catch (err) {
-    return { ok: false, reason: `模板加载失败：${(err as Error).message}` };
+    const message = (err as Error).message ?? String(err);
+    return fail(message.startsWith('SUBPACKAGE_FAILED') ? 'SUBPACKAGE_FAILED' : 'TEMPLATE_LOAD_FAILED', `模板加载失败：${message}`);
   }
 
   ctx.textAlign = 'center';
@@ -291,6 +317,72 @@ export async function composeShareCard(save: SaveV1, templateId: string, opts: C
   ctx.fillStyle = '#7a6a5f';
   ctx.font = `28px ${FONT}`;
   ctx.fillText(opts.footer ?? save.childName, 540, 1672, 720);
+
+  return saveCanvasToAlbum(canvas);
+}
+
+export interface AlbumPageOptions {
+  templateId: string;
+  layout: string;
+  node: number;
+  title: string;
+  body: string;
+  footer: string;
+  childName: string;
+}
+
+/**
+ * 相册页导出（T-11）：同一张纸底，按 layout 参数化版式。
+ * polaroid = 白卡居中；wide = 左右窄留白 + 左对齐。
+ * 只接收 domain 白名单字段，不读存档原文。
+ */
+export async function composeAlbumPage(opts: AlbumPageOptions): Promise<ExportResult> {
+  const canvas = createCanvas();
+  if (!canvas) return fail('CANVAS_UNAVAILABLE', '无法创建画布');
+  canvas.width = CARD_SIZE.width;
+  canvas.height = CARD_SIZE.height;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return fail('CTX_UNAVAILABLE', '2d context 不可用');
+
+  try {
+    await ensureAssetReady(CARD_TEMPLATE);
+    const bg = await loadImage(CARD_TEMPLATE);
+    ctx.drawImage(bg as unknown as CanvasImageSource, 0, 0, CARD_SIZE.width, CARD_SIZE.height);
+  } catch (err) {
+    const message = (err as Error).message ?? String(err);
+    return fail(message.startsWith('SUBPACKAGE_FAILED') ? 'SUBPACKAGE_FAILED' : 'TEMPLATE_LOAD_FAILED', `相册模板加载失败：${message}`);
+  }
+
+  const wide = opts.layout === 'wide';
+  const padX = wide ? 96 : 150;
+  const titleY = wide ? 300 : 330;
+  const bodyY = wide ? 1300 : 1330;
+  const align: CanvasTextAlign = wide ? 'left' : 'center';
+  const cx = wide ? padX : CARD_SIZE.width / 2;
+  const maxW = CARD_SIZE.width - padX * 2;
+
+  ctx.textAlign = align;
+  ctx.fillStyle = '#3b2f2a';
+  ctx.font = `bold 58px ${FONT}`;
+  ctx.fillText(opts.title, cx, titleY, maxW);
+
+  ctx.fillStyle = '#7a6a5f';
+  ctx.font = `36px ${FONT}`;
+  const lines = wrapText(ctx, opts.body, maxW).slice(0, 3);
+  lines.forEach((line, i) => ctx.fillText(line, cx, bodyY + i * 56, maxW));
+
+  ctx.fillStyle = '#a08c7c';
+  ctx.font = `28px ${FONT}`;
+  ctx.fillText(opts.footer, cx, 1660, maxW);
+
+  ctx.fillStyle = '#b9a696';
+  ctx.font = `26px ${FONT}`;
+  ctx.fillText(opts.childName, cx, 1712, maxW);
+
+  ctx.textAlign = 'right';
+  ctx.fillStyle = '#c0ab99';
+  ctx.font = `bold 30px ${FONT}`;
+  ctx.fillText(`DAY ${opts.node}`, CARD_SIZE.width - 84, 150);
 
   return saveCanvasToAlbum(canvas);
 }

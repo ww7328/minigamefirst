@@ -76,10 +76,23 @@ export function installDiagnostics(shell: Shell, meta: DiagnosticsMeta): void {
   const errors: string[] = [];
   const w = globalThis as unknown as { __M0_ERRORS__?: string[] };
   w.__M0_ERRORS__ = errors;
-  globalThis.addEventListener?.('error', (e: ErrorEvent) => errors.push(String(e.message)));
-  globalThis.addEventListener?.('unhandledrejection', (e: PromiseRejectionEvent) =>
-    errors.push(String((e.reason as Error)?.message ?? e.reason)),
-  );
+  globalThis.addEventListener?.('error', (e: ErrorEvent) => {
+    errors.push(String(e.message));
+    try {
+      shell.getApp().reportCrash(String(e.message));
+    } catch {
+      /* 崩溃上报失败不影响错误页 */
+    }
+  });
+  globalThis.addEventListener?.('unhandledrejection', (e: PromiseRejectionEvent) => {
+    const message = String((e.reason as Error)?.message ?? e.reason);
+    errors.push(message);
+    try {
+      shell.getApp().reportCrash(message);
+    } catch {
+      /* 同上 */
+    }
+  });
 
   const diag = {
     ...meta,
@@ -232,6 +245,28 @@ export function installDiagnostics(shell: Shell, meta: DiagnosticsMeta): void {
     /** M1：本地存档原文（含 hash 信封），用于验证结算后已落盘 */
     saveRaw(): string | null {
       return shell.getApp().saveService.raw();
+    },
+    /** M2 门禁：成长面板摘要（节点/阶段/锚点/相册/待领家务） */
+    growth(): Record<string, unknown> {
+      return shell.getApp().growthSummary() as unknown as Record<string, unknown>;
+    },
+    /** M2 门禁：连睡 n 天，用于到达幼儿园节点 */
+    devAdvanceDays(days: number): Record<string, unknown> {
+      return shell.getApp().devAdvanceDays(days) as unknown as Record<string, unknown>;
+    },
+    /** M2 门禁：把进行中家务拨到可领取（不改预掷结果） */
+    devReadyChores(): number {
+      return shell.getApp().devReadyChores();
+    },
+    /** M2 门禁：埋点缓冲状态 */
+    analytics(): Record<string, number> {
+      const a = shell.getApp().platform.analytics as unknown as { stats?: () => Record<string, number>; pending?: () => number };
+      if (a.stats) return a.stats();
+      return { pending: a.pending?.() ?? 0, dropped: 0 };
+    },
+    /** M2 门禁：宿主 reportAnalytics 收到的原始事件（web shim 记录） */
+    analyticsLog(): unknown[] {
+      return (globalThis as unknown as { __ANALYTICS__?: unknown[] }).__ANALYTICS__ ?? [];
     },
   };
 

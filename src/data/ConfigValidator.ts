@@ -320,6 +320,27 @@ export function validateConfigBundle(raw: unknown, target: PlatformId): Validati
   });
   if (!isNum(book.dailyCap) || book.dailyCap < 0) err('book.dailyCap', '必须 ≥ 0');
   if (!isNum(book.minPageStayMs) || book.minPageStayMs < 0) err('book.minPageStayMs', '必须 ≥ 0');
+  const explain = isObj(book.explain) ? book.explain : null;
+  if (!explain) err('book.explain', '缺失');
+  else {
+    if (!isNum(explain.cost) || explain.cost < 0) err('book.explain.cost', '必须 ≥ 0');
+    if (!isNum(explain.multiplier) || explain.multiplier < 1) err('book.explain.multiplier', '必须 ≥ 1');
+  }
+  const bubble = isObj(book.bubble) ? book.bubble : null;
+  if (!bubble) err('book.bubble', '缺失');
+  else {
+    if (!isArr(bubble.everyPages) || bubble.everyPages.length === 0) err('book.bubble.everyPages', '不能为空');
+    else bubble.everyPages.forEach((v, i) => {
+      if (!isNum(v) || v < 1) err(`book.bubble.everyPages[${i}]`, '必须 ≥ 1');
+    });
+    if (!isNum(bubble.timeoutMs) || bubble.timeoutMs <= 0) err('book.bubble.timeoutMs', '必须 > 0');
+  }
+  if (book.reward !== undefined) {
+    if (!isObj(book.reward)) err('book.reward', '必须是对象');
+    else for (const k of ['mood', 'bond']) {
+      if (!isNum(book.reward[k]) || (book.reward[k] as number) < 0) err(`book.reward.${k}`, '必须 ≥ 0');
+    }
+  }
 
   // ── chore ───────────────────────────────────────────────
   const chore = root.chore as Record<string, unknown>;
@@ -554,7 +575,7 @@ type Err = (path: string, msg: string) => void;
 function checkCond(cond: unknown, path: string, err: Err): void {
   if (!isObj(cond)) return err(path, '条件必须是对象');
   if (!isStr(cond.field)) err(path + '.field', '缺失');
-  else if (!/^(node|stage|wallet\.\w+|energy|stats\.\w+|flags\.\w+|counters\.\w+|meta\.\w+)$/.test(cond.field)) {
+  else if (!/^(node|stage|wallet\.\w+|energy|stats\.\w+|flags\.[\w.]+|counters\.\w+|meta\.\w+)$/.test(cond.field)) {
     err(path + '.field', `未知路径 ${cond.field}`);
   }
   if (!isStr(cond.op) || !(COND_OPS as readonly string[]).includes(cond.op)) err(path + '.op', '枚举非法');
@@ -564,6 +585,19 @@ function checkCond(cond: unknown, path: string, err: Err): void {
 }
 
 const EFFECT_KEYS = new Set([...STAT_KEYS, 'coin', 'energy', 'stats', 'flags', 'anchor', 'item']);
+
+/** 与 domain/anchor 的 9 类白名单保持一致；data 层不反向依赖 domain */
+const ANCHOR_TYPES = new Set([
+  'first_night',
+  'first_word',
+  'first_step',
+  'first_smile',
+  'first_book',
+  'first_share',
+  'first_school',
+  'first_friend',
+  'first_dream',
+]);
 
 function checkEffects(effects: unknown, path: string, err: Err): void {
   if (!isObj(effects)) return err(path, '必须是对象');
@@ -595,6 +629,7 @@ function checkEffects(effects: unknown, path: string, err: Err): void {
     }
     if (k === 'anchor') {
       if (!isObj(v) || !isStr(v.id) || !isStr(v.type)) err(path + '.anchor', '需要 id/type');
+      else if (!ANCHOR_TYPES.has(v.type)) err(path + '.anchor.type', `未知锚点类型 ${v.type}`);
       continue;
     }
     if (k === 'item') {

@@ -123,7 +123,11 @@ export function installWebHost(): { canvas: HTMLCanvasElement; host: Record<stri
     getNetworkType: (o?: { success?: (res: { networkType: string }) => void }) => o?.success?.({ networkType: 'wifi' }),
     onShow: (cb: () => void) => document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && cb()),
     onHide: (cb: () => void) => document.addEventListener('visibilitychange', () => document.visibilityState === 'hidden' && cb()),
-    reportAnalytics: () => undefined,
+    reportAnalytics: (name: string, params?: Record<string, unknown>) => {
+      const log = ((globalThis as { __ANALYTICS__?: unknown[] }).__ANALYTICS__ ??= []);
+      log.push({ event: name, params: params ?? {}, at: Date.now() });
+      if (log.length > 300) log.splice(0, log.length - 300);
+    },
     openPrivacyContract: () => undefined,
     requirePrivacyAuthorize: (o?: { success?: () => void; fail?: () => void }) => o?.success?.(),
     login: (o?: { success?: (res: { code: string }) => void; fail?: (e: unknown) => void }) =>

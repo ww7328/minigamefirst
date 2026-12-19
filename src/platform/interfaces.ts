@@ -62,17 +62,29 @@ export interface AudioService {
 
 export type WhiteNoiseKind = 'rain' | 'fan' | 'heartbeat';
 
+export interface AlbumSharePayload {
+  templateId: string;
+  layout: string;
+  node: number;
+  title: string;
+  body: string;
+  footer: string;
+  childName: string;
+}
+
 export interface ShareService {
   saveCard(
     save: SaveV1,
     templateId: string,
     opts?: { title?: string; body?: string; footer?: string; emojiFile?: string },
-  ): Promise<{ ok: boolean; path?: string; authDenied?: boolean; reason?: string; bytes?: number }>;
+  ): Promise<{ ok: boolean; path?: string; authDenied?: boolean; reason?: string; bytes?: number; code?: string }>;
+  /** 相册页导出：版式参数化（polaroid / wide），字段已由 domain 白名单裁剪 */
+  saveAlbum(payload: AlbumSharePayload): Promise<{ ok: boolean; path?: string; authDenied?: boolean; reason?: string; bytes?: number; code?: string }>;
   saveEmoji(
     gender: Gender,
     emojiId: string,
     opts?: { caption?: string; file?: string },
-  ): Promise<{ ok: boolean; path?: string; authDenied?: boolean; reason?: string; bytes?: number }>;
+  ): Promise<{ ok: boolean; path?: string; authDenied?: boolean; reason?: string; bytes?: number; code?: string }>;
   share(payload: { title: string; imageUrl?: string; query?: string; channel?: 'video' | 'image' }): void;
 }
 
@@ -124,6 +136,9 @@ export interface ComplianceService {
 export interface AnalyticsService {
   track(event: string, params?: Record<string, string | number | boolean>): void;
   flush(): void;
+  /** 崩溃上报：立即入队并发送（不等 10s 批量窗口） */
+  reportCrash?(message: string, extra?: Record<string, string | number | boolean>): void;
+  pending?(): number;
 }
 
 /** 应用侧聚合，便于 DI 与平台契约测试 */

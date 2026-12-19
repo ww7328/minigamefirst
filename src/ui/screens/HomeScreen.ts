@@ -141,6 +141,20 @@ export class HomeScreen {
     this.view.addChild(shareCard);
     applyButtonSkin(art, shareCard, ART.btnSoft, ART.btnSoftDown, 14);
 
+    // M2 成长入口：共读 / 家务 / 商店 / 相册（幼儿园节点与锚点都在里面）
+    const growthBtn = new Button(factory, app.text('home.growth'), 560, safeArea.top + 196, {
+      w: 160,
+      h: 62,
+      bg: COLORS.panelEdge,
+      bgPressed: COLORS.accentPressed,
+      color: COLORS.ink,
+      size: 24,
+    });
+    growthBtn.onTap(() => ctx.goGrowth());
+    this.buttons.push(growthBtn);
+    this.view.addChild(growthBtn);
+    applyButtonSkin(art, growthBtn, ART.btnSoft, ART.btnSoftDown, 12);
+
     const reset = new Button(factory, app.text('home.reset'), 265, 1232, {
       w: 220,
       h: 54,

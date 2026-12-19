@@ -26,6 +26,12 @@ export interface ScreenContext {
   goSleep: () => void;
   /** 表情包 / 分享卡入口（结算与主界面共用） */
   goShare: (tab: 'emoji' | 'card') => void;
+  /** M2 玩法路由：成长面板 → 共读 / 家务 / 商店 / 相册 */
+  goGrowth: () => void;
+  goBook: () => void;
+  goChore: () => void;
+  goShop: () => void;
+  goAlbum: () => void;
 }
 
 /** 所有屏幕的最小契约：输入由 Shell 统一分发，屏幕自己不监听宿主 */

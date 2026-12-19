@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "events": [
     {
       "id": "ev_first_night",
@@ -64,6 +64,94 @@
       "once": true,
       "cond": [{ "field": "counters.outdoorToday", "op": ">=", "value": 1 }],
       "effects": { "flags": { "outdoorFirst": true } },
+      "silentMoment": false
+    },
+    {
+      "id": "ev_first_book_read",
+      "stage": "baby",
+      "timing": "onInteractionEnd",
+      "weight": 90,
+      "once": true,
+      "cond": [{ "field": "flags.bookDone_book_01", "op": "==", "value": true }],
+      "effects": {
+        "knowledge": 1,
+        "anchor": { "id": "an_first_book", "type": "first_book", "value": "book_01" }
+      },
+      "dialogId": "d_first_book",
+      "silentMoment": false
+    },
+    {
+      "id": "ev_first_chore_done",
+      "stage": "baby",
+      "timing": "onInteractionEnd",
+      "weight": 85,
+      "once": true,
+      "cond": [{ "field": "flags.choreDone_water_plant", "op": ">=", "value": 1 }],
+      "effects": {
+        "bond": 2,
+        "anchor": { "id": "an_first_chore", "type": "first_smile", "value": "water_plant" }
+      },
+      "dialogId": "d_first_chore",
+      "silentMoment": false
+    },
+    {
+      "id": "ev_kg_enter",
+      "stage": "kindergarten",
+      "node": 6,
+      "timing": "onEnterNode",
+      "weight": 100,
+      "once": true,
+      "cond": [],
+      "effects": {
+        "knowledge": 3,
+        "bond": 2,
+        "anchor": { "id": "an_kg_enter", "type": "first_step", "value": "kindergarten" }
+      },
+      "dialogId": "d_kg_enter",
+      "silentMoment": false
+    },
+    {
+      "id": "ev_kg_word",
+      "stage": "kindergarten",
+      "node": 9,
+      "timing": "onEnterNode",
+      "weight": 90,
+      "once": true,
+      "cond": [],
+      "effects": {
+        "bond": 2,
+        "knowledge": 2,
+        "anchor": { "id": "an_kg_word", "type": "first_word", "value": "老师" }
+      },
+      "dialogId": "d_kg_word",
+      "silentMoment": false
+    },
+    {
+      "id": "ev_kg_friend",
+      "stage": "kindergarten",
+      "node": 11,
+      "timing": "onEnterNode",
+      "weight": 80,
+      "once": true,
+      "cond": [{ "field": "stats.character", "op": ">=", "value": 10 }],
+      "effects": { "mood": 4, "flags": { "kgFriend": true } },
+      "dialogId": "d_kg_friend",
+      "silentMoment": false
+    },
+    {
+      "id": "ev_kg_graduate",
+      "stage": "kindergarten",
+      "node": 12,
+      "timing": "preSettle",
+      "weight": 100,
+      "once": true,
+      "cond": [],
+      "effects": {
+        "bond": 3,
+        "mood": 5,
+        "anchor": { "id": "an_kg_graduate", "type": "first_smile", "value": "graduate" }
+      },
+      "dialogId": "d_kg_graduate",
       "silentMoment": false
     }
   ],

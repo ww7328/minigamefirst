@@ -74,6 +74,8 @@ export interface SaveV1 {
     eventsToday: number;
     eventIdsToday: string[];
     outdoorToday: number;
+    /** 商店当日购买计数（itemId → 数量），跨日由 rolloverDay 重置 */
+    buyToday: Record<string, number>;
   };
   buffs: SaveBuff[];
   meta: {
@@ -141,6 +143,7 @@ export function createNewSave(opts: NewSaveOptions): SaveV1 {
       eventsToday: 0,
       eventIdsToday: [],
       outdoorToday: 0,
+      buyToday: {},
     },
     buffs: [],
     meta: {
@@ -207,5 +210,6 @@ export function normalizeSave(save: SaveV1, vitality: { min: number; cap: number
   counters.eventIdsToday = Array.isArray(counters.eventIdsToday)
     ? counters.eventIdsToday.filter((id): id is string => typeof id === 'string')
     : [];
+  if (!counters.buyToday || typeof counters.buyToday !== 'object') counters.buyToday = {};
   return out;
 }

@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "templates": [
     {
       "id": "tpl_first",
@@ -34,11 +34,31 @@
       "titleKey": "album.first_sleep.title",
       "bodyKey": "album.first_sleep.body",
       "slots": ["child", "text"]
+    },
+    {
+      "id": "tpl_kg",
+      "layout": "polaroid",
+      "t1": "top-left",
+      "t2": "top-right",
+      "t3": "bottom-left",
+      "t4": "bottom-right",
+      "t5": "center",
+      "t6": "footer",
+      "t7": "footer",
+      "t8": "footer",
+      "t9": "footer",
+      "background": "bg_paper",
+      "titleKey": "album.kg_day.title",
+      "bodyKey": "album.kg_day.body",
+      "slots": ["child", "date", "text"]
     }
   ],
   "rules": [
     { "stage": "baby", "node": 1, "cond": [], "count": 1, "templatePool": ["tpl_first"] },
-    { "stage": "baby", "node": 3, "cond": [], "count": 1, "templatePool": ["tpl_sleep"] }
+    { "stage": "baby", "node": 3, "cond": [], "count": 1, "templatePool": ["tpl_sleep"] },
+    { "stage": "kindergarten", "node": 6, "cond": [], "count": 1, "templatePool": ["tpl_kg"] },
+    { "stage": "kindergarten", "node": 9, "cond": [], "count": 1, "templatePool": ["tpl_kg", "tpl_first"] },
+    { "stage": "kindergarten", "node": 12, "cond": [], "count": 1, "templatePool": ["tpl_kg"] }
   ],
   "share": { "width": 1080, "height": 1920 }
 }

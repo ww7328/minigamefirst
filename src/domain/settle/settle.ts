@@ -153,8 +153,8 @@ export function settle(input: SettleInput): SettleOutput {
     out.meta.lastSleepDayKey = '';
   }
 
-  // ④ 节点推进 + 阶段
-  out.node = nodeBefore + 1;
+  // ④ 节点推进 + 阶段（MVP 上限 mvpMaxNode，到顶后不再加天）
+  out.node = Math.min(nodeBefore + 1, stage.mvpMaxNode);
   out.stage = stageAt(stage, out.node).id as SaveV1['stage'];
   out.lastSettleAt = now;
   out.lastSettleDayKey = dayKey;
@@ -176,6 +176,7 @@ export function settle(input: SettleInput): SettleOutput {
   out.counters.eventsToday = 0;
   out.counters.eventIdsToday = [];
   out.counters.outdoorToday = 0;
+  out.counters.buyToday = {};
 
   return {
     ok: true,
@@ -220,6 +221,7 @@ export function rolloverDay(save: SaveV1, todayKey: string, maxEnergy: number): 
   out.counters.eventsToday = 0;
   out.counters.eventIdsToday = [];
   out.counters.outdoorToday = 0;
+  out.counters.buyToday = {};
   out.energy.value = maxEnergy;
   return out;
 }
