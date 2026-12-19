@@ -1,0 +1,52 @@
+{
+  "name": "minigamefirst",
+  "private": true,
+  "version": "0.4.1-m2-share",
+  "description": "回家吃饭 · M2 素材批次（绘本底 + 表情包魂：程序化美术与音频资产接入）",
+  "type": "module",
+  "scripts": {
+    "build:tt": "node build/build.mjs --target tt --mode release",
+    "build:web": "node build/build.mjs --target web --mode dev",
+    "build": "npm run build:tt && npm run build:web",
+    "dev": "node scripts/dev-web.mjs 5173",
+    "preview": "node scripts/dev-web.mjs 5173",
+    "package": "node scripts/package.mjs",
+    "lint": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check:imports": "node tools/check-imports.mjs",
+    "check:imports:selftest": "node tools/check-imports.mjs --self-test",
+    "validate:config": "node tools/validate-config.mjs",
+    "scan:text": "node tools/scan-text.mjs",
+    "check:pay": "node tools/scan-payment.mjs",
+    "check:bundle": "node tools/check-bundle.mjs --dir dist/tt",
+    "size": "node tools/size-budget.mjs --dir dist/tt",
+    "gates": "node tests/e2e/m0-gates.mjs",
+    "gates:m1": "node tests/e2e/m1-gates.mjs",
+    "server:start": "node server/src/index.mjs",
+    "server:test": "node --test server/test/server.test.mjs",
+    "verify": "npm run lint && npm run check:imports && npm run check:imports:selftest && npm run validate:config && npm run scan:text && npm run check:pay && npm test && npm run server:test && npm run build && npm run check:bundle && npm run size",
+    "deploy:tt": "node scripts/deploy-tt.mjs preview",
+    "deploy:tt:upload": "node scripts/deploy-tt.mjs upload",
+    "gen:art": "node scripts/gen-art.mjs",
+    "gen:audio": "node scripts/gen-audio.mjs",
+    "gates:m2": "node tests/e2e/m2-assets.mjs",
+    "gates:share": "node tests/e2e/m2-share.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.12",
+    "esbuild": "^0.28.2",
+    "pngjs": "^7.0.0",
+    "puppeteer-core": "^23.11.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  },
+  "creator": {
+    "version": "3.8.6"
+  },
+  "dependencies": {
+    "pixi-spine": "^4.0.6",
+    "pixi.js": "^7.4.3"
+  }
+}

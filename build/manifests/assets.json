@@ -1,0 +1,426 @@
+{
+  "version": "m2",
+  "generatedAt": "2026-12-19T01:16:52.383Z",
+  "entries": [
+    {
+      "path": "assets/configs/ad.json",
+      "bytes": 1652,
+      "sha256": "b5c2351201945d5f6f3b78d01127af7943c5475024ae19041902855b19e76798",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/configs/album.json",
+      "bytes": 1142,
+      "sha256": "4dbe6e0738d60948b70bfde73099222f555682111496852f4697f013a97db6da",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/configs/app.json",
+      "bytes": 324,
+      "sha256": "e902a17eafb348969be12ee1e151cc30af500d4af1cdf0645f1ce4cfcfa62175",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/configs/balance.json",
+      "bytes": 658,
+      "sha256": "e313cb1cfaae6a32cfd2e5aa289bd33897845f254260f8c7c63edf400ac4dbf7",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/configs/book.json",
+      "bytes": 793,
+      "sha256": "2dd7e4b439922bec766cdf84f745f7858f48acac1d6ab940328c889196634d71",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/configs/chore.json",
+      "bytes": 717,
+      "sha256": "5b9cb89984ed4bd433b6270e260b0cfee9bf645238bc6b9eb81b4c586dca943f",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/configs/dialog.json",
+      "bytes": 1085,
+      "sha256": "e8b93a98f9bed31b4d66237b052730bccb786e8d4be625ebbbfaef637d93dcf4",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/configs/event.json",
+      "bytes": 1770,
+      "sha256": "b74e8dbb946e74fac10af38bee8dada3554e5791509bbfee1172e3c5f336af69",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/configs/item.json",
+      "bytes": 997,
+      "sha256": "4681d0717d17e3c917bdaae37f033ff5dd14e84999f2654ba2ad999af4a87c84",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/configs/outdoor.json",
+      "bytes": 467,
+      "sha256": "ea8e9eba4ebf82479a7b34a6b2f63dd091a1deaa595a0d81488cbcadcfbe1095",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/configs/platform.json",
+      "bytes": 462,
+      "sha256": "c4382e3243071c7cf3f606fbd90824a8ef05bc1336130b6ed10bdeb9c10f8424",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/configs/sleep.json",
+      "bytes": 1481,
+      "sha256": "65feeee4426657f3d6aa2e31482c3cf6251e6480d6309d2058ceb46ff684f86f",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/configs/stage.json",
+      "bytes": 592,
+      "sha256": "fce4a63296d5bb3e03290fbddb3dbb238f7d6aeb8f8422050d781b9b43073a42",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/configs/text.json",
+      "bytes": 12722,
+      "sha256": "f1d51a336ab6a20b654a1eea753a520fbae0565dc28e572d4a9ab965659fc672",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/art/bg/baby-room-day.jpg",
+      "bytes": 45556,
+      "sha256": "0964551a33e6eed9fc001536cefda5b94bd04ddeb20a1589b9b85e3ac95c3d5a",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/art/bg/baby-room-night.jpg",
+      "bytes": 40590,
+      "sha256": "4325ded4c9fb5bfe225b7d3fa007e8523b857c2a1bdd1e29f3cd3724f59ca40b",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/art/bg/baby-room-sleep.jpg",
+      "bytes": 43439,
+      "sha256": "de40ba01f93d4a6c889d2176c3ff6a041b8e673f13176526f77142602efb81a2",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/art/bg/outdoor-park.jpg",
+      "bytes": 47160,
+      "sha256": "58ff5b646fdd0baf92b8644c3a63f0f3766e134e837dc777bb7179889e61ad7a",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/art/char/baby/face-angry.png",
+      "bytes": 30258,
+      "sha256": "9fac808e9c1c17a89fff98ebfbfe5a73121162c91ee8b3f5b18ecf9b429ffe5a",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/art/char/baby/face-calm.png",
+      "bytes": 29356,
+      "sha256": "418c4b3035a5d0b772d1137fde2423059647f77813ebadb874969bb4d77b4614",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/art/char/baby/face-cry.png",
+      "bytes": 33460,
+      "sha256": "c5941983e73c59f4e754a8a2b4354f3cbe92ba62e055ecbc7fc081de6bf8a145",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/art/char/baby/face-guilty.png",
+      "bytes": 32400,
+      "sha256": "a3245bf49c98dbae0ff42ff62d31433e6534ac7456b97f7b6734f878f492e194",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/art/char/baby/face-laugh.png",
+      "bytes": 32139,
+      "sha256": "71300559bc71e49701fe1ffa8e0c1704d96575ef610cd9b1206fd61c0ce86e0e",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/art/char/baby/face-miss.png",
+      "bytes": 32471,
+      "sha256": "d458b3b2712bd1f7cdf7e3f5f6900b626308ead5f3685f473fe3f97e55a8422b",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/art/char/baby/face-proud.png",
+      "bytes": 31718,
+      "sha256": "61b9359df34ec891cb911d9903c206b3259fc7941fc803f475bab1de7e4e040a",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/art/char/baby/face-sad.png",
+      "bytes": 31128,
+      "sha256": "c7a0f323d35f3066148400dbd2a2527905a504728a3708c247b0c526bec08831",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/art/char/baby/face-sleepy.png",
+      "bytes": 30223,
+      "sha256": "1007ad7d2c6658cad14dabe700cb3b643cca15922dc2e6b0ef3ff163065a7933",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/art/char/baby/face-smile.png",
+      "bytes": 29315,
+      "sha256": "20cd019db1b0d331230e5f8bd614452b2842297d90feb11e1794463eff327e6c",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/art/char/baby/face-surprised.png",
+      "bytes": 35054,
+      "sha256": "4bffbc5518d3c67fd52b438981b1c04cb6944011fd730148d55e85d2848fb1f2",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/art/char/baby/face-tired.png",
+      "bytes": 29994,
+      "sha256": "8fc64d6c5d687b1fe5eda521842e184bde49b03fa9dafe980e0b0a3480e5ed2f",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/art/char/baby-idle.png",
+      "bytes": 72352,
+      "sha256": "708c5e3e7b0cb84268dc4d7a07b4c68b65acdc026a98ec01b9530f94deb4cd8b",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/art/char/baby-sleep.png",
+      "bytes": 59347,
+      "sha256": "ecf1de83b4067377fab4083d6b6a7f94c03791a2d585483f1eee8d258f265c47",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/art/fx/dust.png",
+      "bytes": 9869,
+      "sha256": "94d8371018c85b07e28456f6481f749003f51d7aa460b7493d38eed81035b4e7",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/art/fx/glow.png",
+      "bytes": 75426,
+      "sha256": "b685939cd85264e1e944dd9270eda88fb33681ed75af4f6c3f03297937070ee8",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/art/fx/heart.png",
+      "bytes": 6287,
+      "sha256": "9e92bfebe3a29839ca82c7098a12b8eb1ef5bccdda723fb81ec36b47c2810292",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/art/fx/spark.png",
+      "bytes": 3901,
+      "sha256": "8d54029c19bcd229d6dfa91962eae62d013716de12ac415fbedb3543840d2886",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/art/fx/zzz.png",
+      "bytes": 1687,
+      "sha256": "56e7dfbb392c77bd61397af1f22e5a31a3bc0dd0945b8c414c82ffc7a6c8ec9e",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/art/ui/btn-primary-down.png",
+      "bytes": 11036,
+      "sha256": "4d9afccdad1d8a120f6bba3f8e492bc03d991d68338bf9299f01fbcc0fa2b3d6",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/art/ui/btn-primary.png",
+      "bytes": 11195,
+      "sha256": "57c762e03656c642a5d6e0ed8378197ce0f184fa3e90da155edd1beca30025bf",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/art/ui/btn-soft-down.png",
+      "bytes": 10919,
+      "sha256": "73db022497c2da28582ee800f694983cf10678e8ac97efd62807d8fb617dbd64",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/art/ui/btn-soft.png",
+      "bytes": 10151,
+      "sha256": "431ce557173adce075bb93d03533349659aa45eac1e6157ee24968c4d21e9b96",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/art/ui/icons.json",
+      "bytes": 520,
+      "sha256": "2b772ccd6d76116817ccd1ca7e59c1fc19b361b5aff71799354ba71852de9f00",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/art/ui/icons.png",
+      "bytes": 32747,
+      "sha256": "35d8b152e210527f82fa308fce7e7725c8308dcd23e52cd9616e696268f4f436",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/art/ui/panel.png",
+      "bytes": 6109,
+      "sha256": "282719f0d6d7b15c888a002d0b2d37756253000ca2a897b728e5fdf09e216797",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/audio/audio.json",
+      "bytes": 2275,
+      "sha256": "fa006cbcab4b72b00adbb9420c4f196eb7f0ddbeb0becb749ae203953c56e52a",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/audio/bgm/home-loop.mp3",
+      "bytes": 64617,
+      "sha256": "5983087918b906ddf1714ea4c0c07323f596cabfa5e24093288330824c01144c",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/audio/sfx/chime.mp3",
+      "bytes": 11745,
+      "sha256": "82c614f56be7a650db099c447863ec2fc722148a17287c0d16ec64bd390c4b6e",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/audio/sfx/correct.mp3",
+      "bytes": 6312,
+      "sha256": "aed0b8aaa24e08a26594b37d922b3b1d734964dc708efab975961ddc12e23dc4",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/audio/sfx/done.mp3",
+      "bytes": 16552,
+      "sha256": "d111627a3fd13c93556c7359d605ff1f0b346792d2074c4658ba534afac15fc6",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/audio/sfx/dream.mp3",
+      "bytes": 13417,
+      "sha256": "ccbf97f9961d52bf7674adc2ba014afcd47fe520e1845ba93898f79fb9da1a65",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/audio/sfx/interrupt.mp3",
+      "bytes": 5476,
+      "sha256": "a1340b464b804dc8fef31a8928ea1bfc3244730d506fbb6d6b9b850d488f45a1",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/audio/sfx/pat-deep.mp3",
+      "bytes": 2968,
+      "sha256": "388620b566d7dbfb2991e396e8adce7b8a1ada7ce2f3e1c35fdc20002b0909e8",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/audio/sfx/pat.mp3",
+      "bytes": 2341,
+      "sha256": "c43590fb031b2b2ebec75a5e9878d8ecda07845fc2c13deb0193b4a140a06553",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/audio/sfx/tap.mp3",
+      "bytes": 1714,
+      "sha256": "e725686a50cb8e63c29a3e665ee5d7cc4b1fb25fb0567c2ded769d818b18bc90",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/audio/sfx/wrong.mp3",
+      "bytes": 4013,
+      "sha256": "5364d3bbc627ce5e9d4320eb6d93cda185d07e6c94df6eeeaf6aee5eebb15631",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/audio/white/fan.mp3",
+      "bytes": 80500,
+      "sha256": "a0b6b36f74b3d4bb4475814a9a43a3e92cccbda9b60fc91b81126cbf33de28d3",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/audio/white/heartbeat.mp3",
+      "bytes": 80500,
+      "sha256": "745d8d220863243b4281ef604a82195d3b016c2ecf91d74b8fbb833c57ec2e29",
+      "bundle": "main"
+    },
+    {
+      "path": "assets/audio/white/rain.mp3",
+      "bytes": 80500,
+      "sha256": "ed0327b457a6aea8169fd9d11ab00628b03b74979dd2048615861079a55ebebf",
+      "bundle": "main"
+    },
+    {
+      "path": "subpackages/album/art/share-card-1080x1920.jpg",
+      "bytes": 48076,
+      "sha256": "a4b7038a7c66bd07915d6dfffe2cc3ab9c4241e151ba672ddc2d55d27138faf2",
+      "bundle": "album"
+    },
+    {
+      "path": "subpackages/emoji/art/emoji-beg.png",
+      "bytes": 38065,
+      "sha256": "8e542664ec93bea01b9f9b25fcf9ec0cdcc3baea48b12457712c11c6a1b45e6d",
+      "bundle": "emoji"
+    },
+    {
+      "path": "subpackages/emoji/art/emoji-breakdown.png",
+      "bytes": 36740,
+      "sha256": "71c4382f04837c354bf4f05dc7dae86837835a4018a653ece82d3fbdecdb29c0",
+      "bundle": "emoji"
+    },
+    {
+      "path": "subpackages/emoji/art/emoji-confused.png",
+      "bytes": 32255,
+      "sha256": "d5f4424427528bf3db4172ba9c7854bf95acc587fd507e183a1adc1b85fff4dd",
+      "bundle": "emoji"
+    },
+    {
+      "path": "subpackages/emoji/art/emoji-fake-sleep.png",
+      "bytes": 33460,
+      "sha256": "4bc7d23a3d6839224c90bc76a05690593ce23be65d6ce77182f4936e8c4c6d00",
+      "bundle": "emoji"
+    },
+    {
+      "path": "subpackages/emoji/art/emoji-guilty.png",
+      "bytes": 32400,
+      "sha256": "a3245bf49c98dbae0ff42ff62d31433e6534ac7456b97f7b6734f878f492e194",
+      "bundle": "emoji"
+    },
+    {
+      "path": "subpackages/emoji/art/emoji-perfunctory.png",
+      "bytes": 28763,
+      "sha256": "4a4512db6255605a055a996c7c9f9f0f5a99932b9c481efa66fe4fee644dbf23",
+      "bundle": "emoji"
+    },
+    {
+      "path": "subpackages/emoji/art/emoji-smug.png",
+      "bytes": 33786,
+      "sha256": "32173032a00d36e7d1d8f8a342d4453e68c6f5262b7a959de760f47dd33994f7",
+      "bundle": "emoji"
+    },
+    {
+      "path": "subpackages/emoji/art/emoji-sneaky-eat.png",
+      "bytes": 37722,
+      "sha256": "45c99589d1bde64476785e59dc72adefe8d1285fa17024274e3ed21f71806657",
+      "bundle": "emoji"
+    },
+    {
+      "path": "subpackages/emoji/art/emoji-stubborn.png",
+      "bytes": 32219,
+      "sha256": "dedab6ea1627966a8de098c473f49f69113d23e4b40e123c9ef67897a1ba9d64",
+      "bundle": "emoji"
+    },
+    {
+      "path": "subpackages/stage-kg/art/bg/kindergarten.jpg",
+      "bytes": 54184,
+      "sha256": "04c15c4cdc69dc6ea6925dd931abd6b982490e9e35e073311400c6524472ea07",
+      "bundle": "stage-kg"
+    },
+    {
+      "path": "subpackages/stage-kg/art/char/kg-idle.png",
+      "bytes": 74635,
+      "sha256": "3620388b4e4d87f6db4deecbcd9a186eab5631b564c0618215d0dbfeb9ddcb98",
+      "bundle": "stage-kg"
+    }
+  ]
+}

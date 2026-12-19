@@ -1,0 +1,70 @@
+{
+  "version": "1.0.0",
+  "policy": "strict",
+  "globalDailyCap": 6,
+  "placements": [
+    {
+      "id": "energy",
+      "enabled": true,
+      "reward": { "type": "energy", "value": 20 },
+      "dailyCap": 2,
+      "minNode": 2,
+      "silentBlock": true,
+      "entryTextKey": "ad.energy.entry"
+    },
+    {
+      "id": "chore_boost",
+      "enabled": false,
+      "reward": { "type": "time", "value": 0.5 },
+      "dailyCap": 3,
+      "minNode": 2,
+      "silentBlock": true,
+      "entryTextKey": "ad.chore.entry"
+    },
+    {
+      "id": "read_double",
+      "enabled": false,
+      "reward": { "type": "multiplier", "value": 2 },
+      "dailyCap": 1,
+      "minNode": 2,
+      "silentBlock": true,
+      "entryTextKey": "ad.read.entry"
+    },
+    {
+      "id": "sleep_rescue",
+      "enabled": false,
+      "reward": { "type": "progress", "value": 2 },
+      "dailyCap": 1,
+      "minNode": 2,
+      "silentBlock": true,
+      "entryTextKey": "ad.sleep.entry"
+    },
+    {
+      "id": "free_candy",
+      "enabled": false,
+      "reward": { "type": "item", "value": 1 },
+      "dailyCap": 1,
+      "minNode": 2,
+      "silentBlock": true,
+      "entryTextKey": "ad.candy.entry"
+    },
+    {
+      "id": "offline_double",
+      "enabled": false,
+      "reward": { "type": "multiplier", "value": 2 },
+      "dailyCap": 1,
+      "minNode": 2,
+      "silentBlock": true,
+      "entryTextKey": "ad.offline.entry"
+    },
+    {
+      "id": "stage_double",
+      "enabled": false,
+      "reward": { "type": "multiplier", "value": 2 },
+      "dailyCap": 1,
+      "minNode": 6,
+      "silentBlock": true,
+      "entryTextKey": "ad.stage.entry"
+    }
+  ]
+}

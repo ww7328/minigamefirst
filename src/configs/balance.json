@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "efficiency": {
+    "bondDivisor": 500,
+    "bondCap": 0.4,
+    "moodBands": [
+      { "min": 70, "value": 0.1 },
+      { "min": 30, "value": 0 },
+      { "min": 10, "value": -0.25 },
+      { "min": 0, "value": -0.5 }
+    ],
+    "buffCap": 0.25
+  },
+  "moodDecay": { "default": -15, "middle": -20 },
+  "streak": { "days": 7, "bond": 10, "routineBuff": 0.05 },
+  "sleepBuff": { "id": "sleep_steady", "value": 0.2, "untilHour": 12, "uses": 1 },
+  "vitality": { "min": 0, "cap": 100 },
+  "energy": { "max": 100, "sleepCost": 15, "skipCost": 20 },
+  "rounding": { "stat": "floor", "mood": 1 },
+  "grade": { "sRatio": 1.2, "bMin": 2 }
+}

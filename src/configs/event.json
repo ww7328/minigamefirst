@@ -1,0 +1,71 @@
+{
+  "version": "1.0.0",
+  "events": [
+    {
+      "id": "ev_first_night",
+      "stage": "baby",
+      "node": 1,
+      "timing": "onEnterNode",
+      "weight": 100,
+      "once": true,
+      "cond": [],
+      "effects": { "bond": 2 },
+      "dialogId": "d_first_night",
+      "silentMoment": false
+    },
+    {
+      "id": "ev_moon",
+      "stage": "baby",
+      "timing": "preSettle",
+      "weight": 80,
+      "once": true,
+      "cond": [{ "field": "stats.bond", "op": ">=", "value": 5 }],
+      "effects": { "mood": 3 },
+      "dialogId": "d_moon",
+      "silentMoment": false
+    },
+    {
+      "id": "ev_sock",
+      "stage": "baby",
+      "timing": "preSettle",
+      "weight": 70,
+      "once": true,
+      "cond": [{ "field": "flags.ev_first_night", "op": "==", "value": true }],
+      "effects": { "character": 1 },
+      "dialogId": "d_sock",
+      "silentMoment": false
+    },
+    {
+      "id": "ev_kg_teacher",
+      "stage": "kindergarten",
+      "node": 6,
+      "timing": "onEnterNode",
+      "weight": 100,
+      "once": true,
+      "cond": [],
+      "effects": { "knowledge": 5 },
+      "silentMoment": true
+    },
+    {
+      "id": "ev_night_door",
+      "stage": "kindergarten",
+      "timing": "preSettle",
+      "weight": 60,
+      "once": false,
+      "cond": [{ "field": "counters.eventsToday", "op": "<", "value": 3 }],
+      "effects": { "bond": 1 },
+      "silentMoment": false
+    },
+    {
+      "id": "ev_outdoor",
+      "stage": "baby",
+      "timing": "onInteractionEnd",
+      "weight": 50,
+      "once": true,
+      "cond": [{ "field": "counters.outdoorToday", "op": ">=", "value": 1 }],
+      "effects": { "flags": { "outdoorFirst": true } },
+      "silentMoment": false
+    }
+  ],
+  "limits": { "maxPerNode": 3, "maxPerTiming": 1 }
+}

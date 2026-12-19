@@ -1,0 +1,49 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: 安装依赖
+        run: npm ci
+
+      # lint → 依赖边界 → 配置校验 → 文案扫描 → 支付扫描 → 单测 → 后端集成测试 → tt/web 构建 → 产物/体积门禁
+      - name: 全量校验与构建
+        run: npm run verify
+
+      - name: 可安装包（人工上传抖音）
+        run: npm run package
+
+      - name: H5 预览 + M1 端到端门禁
+        env:
+          CHROME_PATH: google-chrome
+        run: |
+          node scripts/dev-web.mjs 5173 &
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:5173/ >/dev/null && break; sleep 1; done
+          npm run gates:m1
+
+      - name: 上传产物与证据
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: m1-artifacts
+          path: |
+            release/*.zip
+            reports/*.json
+            reports/*.png
+            dist/tt/**
+          if-no-files-found: warn

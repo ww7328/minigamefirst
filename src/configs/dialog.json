@@ -1,0 +1,34 @@
+{
+  "version": "1.0.0",
+  "dialogs": [
+    {
+      "id": "d_first_night",
+      "lines": ["dialog.d_first_night.l1", "dialog.d_first_night.l2"],
+      "choices": [
+        { "id": "len", "textKey": "dialog.d_first_night.choice.len", "effects": { "bond": 3 }, "next": null },
+        { "id": "off", "textKey": "dialog.d_first_night.choice.off", "effects": { "mood": -1 }, "next": null }
+      ]
+    },
+    {
+      "id": "d_moon",
+      "lines": ["dialog.d_moon.l1", "dialog.d_moon.l2"],
+      "choices": [
+        {
+          "id": "yes",
+          "textKey": "dialog.d_moon.choice.yes",
+          "cond": [{ "field": "stats.bond", "op": ">=", "value": 5 }],
+          "effects": { "bond": 2 },
+          "next": null
+        },
+        { "id": "quiet", "textKey": "dialog.d_moon.choice.quiet", "effects": { "mood": 1 }, "next": null }
+      ]
+    },
+    {
+      "id": "d_sock",
+      "lines": ["dialog.d_sock.l1", "dialog.d_sock.l2"],
+      "choices": [
+        { "id": "hide", "textKey": "dialog.d_sock.choice.hide", "effects": { "character": -1 }, "next": null }
+      ]
+    }
+  ]
+}

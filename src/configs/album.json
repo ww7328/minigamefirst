@@ -1,0 +1,44 @@
+{
+  "version": "1.0.0",
+  "templates": [
+    {
+      "id": "tpl_first",
+      "layout": "polaroid",
+      "t1": "top-left",
+      "t2": "top-right",
+      "t3": "bottom-left",
+      "t4": "bottom-right",
+      "t5": "center",
+      "t6": "footer",
+      "t7": "footer",
+      "t8": "footer",
+      "t9": "footer",
+      "background": "bg_paper",
+      "titleKey": "album.first_smile.title",
+      "bodyKey": "album.first_smile.body",
+      "slots": ["child", "date", "text"]
+    },
+    {
+      "id": "tpl_sleep",
+      "layout": "wide",
+      "t1": "left",
+      "t2": "right",
+      "t3": "center",
+      "t4": "footer",
+      "t5": "footer",
+      "t6": "footer",
+      "t7": "footer",
+      "t8": "footer",
+      "t9": "footer",
+      "background": "bg_night",
+      "titleKey": "album.first_sleep.title",
+      "bodyKey": "album.first_sleep.body",
+      "slots": ["child", "text"]
+    }
+  ],
+  "rules": [
+    { "stage": "baby", "node": 1, "cond": [], "count": 1, "templatePool": ["tpl_first"] },
+    { "stage": "baby", "node": 3, "cond": [], "count": 1, "templatePool": ["tpl_sleep"] }
+  ],
+  "share": { "width": 1080, "height": 1920 }
+}

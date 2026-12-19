@@ -1,0 +1,15 @@
+{
+  "active": "tt",
+  "tt": {
+    "adUnitId": { "energy": "tt-m0-demo-energy" },
+    "packageLimitMB": 4,
+    "share": { "channels": ["image", "video"], "guidePublish": true },
+    "login": { "force": false, "reauthAfterMs": 2592000000 }
+  },
+  "wx": {
+    "adUnitId": { "energy": "adunit-m0-placeholder" },
+    "packageLimitMB": 6,
+    "share": { "channels": ["card"], "guidePublish": false },
+    "login": { "force": false, "reauthAfterMs": 2592000000 }
+  }
+}

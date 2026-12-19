@@ -1,0 +1,47 @@
+{
+  "version": "1.0.0",
+  "items": [
+    {
+      "id": "candy",
+      "nameKey": "item.candy.name",
+      "type": "consumable",
+      "price": 10,
+      "effects": { "mood": 8 },
+      "limitPerDay": 2,
+      "minStage": "baby"
+    },
+    {
+      "id": "ball",
+      "nameKey": "item.ball.name",
+      "type": "toy",
+      "price": 30,
+      "effects": { "mood": 10, "vitality": 8, "bond": 2 },
+      "limitTotal": 1,
+      "minStage": "baby"
+    },
+    {
+      "id": "picture_book",
+      "nameKey": "item.picture_book.name",
+      "type": "book",
+      "price": 20,
+      "effects": { "knowledge": 5 },
+      "minStage": "baby"
+    },
+    {
+      "id": "book_01",
+      "nameKey": "book.book_01.title",
+      "type": "book",
+      "price": 0,
+      "effects": { "knowledge": 2 },
+      "minStage": "baby"
+    },
+    {
+      "id": "book_02",
+      "nameKey": "book.book_02.title",
+      "type": "book",
+      "price": 20,
+      "effects": { "knowledge": 3 },
+      "minStage": "baby"
+    }
+  ]
+}

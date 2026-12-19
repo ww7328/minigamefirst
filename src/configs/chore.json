@@ -1,0 +1,34 @@
+{
+  "version": "1.0.0",
+  "tasks": [
+    {
+      "id": "water_plant",
+      "nameKey": "chore.water_plant.name",
+      "minStage": "baby",
+      "durationMin": 10,
+      "coin": 8,
+      "character": 1,
+      "vitality": 1,
+      "energyCost": 5,
+      "failRate": 0.08
+    },
+    {
+      "id": "tidy_toys",
+      "nameKey": "chore.tidy_toys.name",
+      "minStage": "baby",
+      "durationMin": 20,
+      "coin": 15,
+      "character": 2,
+      "vitality": 1,
+      "energyCost": 8,
+      "failRate": 0.08,
+      "requires": ["water_plant"]
+    }
+  ],
+  "maxConcurrent": 4,
+  "dailyCap": 4,
+  "boost": { "adFactor": 0.5, "adDailyCap": 3 },
+  "candyFinish": true,
+  "repeatPenalty": [1, 0.8, 0.6],
+  "failMood": -3
+}

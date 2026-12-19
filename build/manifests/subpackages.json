@@ -1,0 +1,35 @@
+{
+  "main": "assets/",
+  "subpackages": [
+    {
+      "name": "common",
+      "root": "subpackages/common/",
+      "files": 0,
+      "bytes": 0
+    },
+    {
+      "name": "stage-kg",
+      "root": "subpackages/stage-kg/",
+      "files": 2,
+      "bytes": 128819
+    },
+    {
+      "name": "emoji",
+      "root": "subpackages/emoji/",
+      "files": 9,
+      "bytes": 305410
+    },
+    {
+      "name": "album",
+      "root": "subpackages/album/",
+      "files": 1,
+      "bytes": 48076
+    },
+    {
+      "name": "ending",
+      "root": "subpackages/ending/",
+      "files": 0,
+      "bytes": 0
+    }
+  ]
+}
